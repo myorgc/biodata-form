@@ -593,45 +593,6 @@ Facebook: https://facebook.com`;
       URL.revokeObjectURL(url);
     }
 
-    function sendViaWhatsApp() {
-      const data = getFormData();
-      if (!data) return;
-
-      const whatsappNumber = "919076108089";
-
-      const msg = `*MARRYPANDA.COM - MATRIMONIAL BIO-DATA*\n` +
-        `_"Better Matches, Happier Tomorrows"_\n\n` +
-        `*PERSONAL INFO*\n` +
-        `• Full Name: ${data.fullName}\n` +
-        `• DOB & Time: ${data.dobTime}\n` +
-        `• Height: ${data.height}\n` +
-        `• Mother Tongue: ${data.motherTongue}\n` +
-        `• Caste & Gotra: ${data.casteGotra}\n` +
-        `• Marital Status: ${data.maritalStatus}\n` +
-        `• Complexion: ${data.complexion}\n\n` +
-        `*CAREER DETAILS*\n` +
-        `• Education: ${data.education}\n` +
-        `• Job Title: ${data.jobTitle}\n` +
-        `• Company: ${data.companyName}\n` +
-        `• Annual Income: ${data.annualIncome}\n\n` +
-        `*FAMILY BACKGROUND*\n` +
-        `• Parents Occupation: ${data.parentsOccupation}\n` +
-        `• Siblings: ${data.siblingsStatus}\n\n` +
-        `*PARTNER PREFERENCES*\n` +
-        `• Age & Height Range: ${data.prefAgeHeight}\n` +
-        `• Caste Preferred: ${data.prefCaste}\n` +
-        `• Dietary Choice: ${data.dietary}\n` +
-        `• Education & Location: ${data.prefEduLocation}\n\n` +
-        `*CONTACT & PHOTOS*\n` +
-        `• Address: ${data.currentAddress}\n` +
-        `• Contact Person: ${data.contactPerson}\n` +
-        `• Photos Attached: ${data.photosAttached}\n\n` +
-        `_(Note: Please attach your recent clear photo in this WhatsApp chat.)_`;
-
-      const encodedMsg = encodeURIComponent(msg);
-      const whatsappUrl = "https://whatsapp.com" + whatsappNumber + "&text=" + encodedMsg;
-      window.open(whatsappUrl, "_blank", "noopener");
-    }
   
     </script>
 
