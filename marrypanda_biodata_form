@@ -37,7 +37,10 @@ function sendViaWhatsApp() {
         "• Photos Attached: " + data.photosAttached
       ].join("\n");
 
+      
       const base = "https://whatsapp.com";
       const params = "?phone=919076108089&text=" + encodeURIComponent(msg);
       window.open(base + params, "_blank");
+
+     
     }
