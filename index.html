@@ -636,6 +636,12 @@ Facebook: https://www.facebook.com/profile.php?id=61593780397913`;
   
   window.open(url, "_blank");
 }
+  function shareWhatsApp(formSummary) {
+  const targetNumber = "919076108089";
+  const encodedText = encodeURIComponent(formSummary);
+  const waLink = "https://wa.me" + targetNumber + "?text=" + encodedText;
+  window.open(waLink, "_blank");
+}
   </script>
 
 </body>
