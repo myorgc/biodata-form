@@ -597,7 +597,7 @@ Facebook: https://facebook.com`;
       const data = getFormData();
       if (!data) return;
 
-      const whatsappNumber = "919076108089"; // Country code (91) + 9076108089
+      const whatsappNumber = "919076108089";
 
       const msg = `*MARRYPANDA.COM - MATRIMONIAL BIO-DATA*\n` +
         `_"Better Matches, Happier Tomorrows"_\n\n` +
@@ -629,9 +629,11 @@ Facebook: https://facebook.com`;
         `_(Note: Please attach your recent clear photo in this WhatsApp chat.)_`;
 
       const encodedMsg = encodeURIComponent(msg);
-      window.open(`https://wa.me{whatsappNumber}?text=${encodedMsg}`, '_blank', 'noopener');
+      const whatsappUrl = "https://whatsapp.com" + whatsappNumber + "&text=" + encodedMsg;
+      window.open(whatsappUrl, "_blank", "noopener");
     }
-  </script>
+  
+    </script>
 
 </body>
 </html>
