@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MarryPanda Biodata Form (Hindi & English)</title>
-  <!-- Library for direct PDF download without print dialog -->
   <script src="https://cloudflare.com"></script>
   <style>
     body {
@@ -89,7 +88,6 @@
       box-sizing: border-box;
       font-family: Arial, sans-serif;
       font-size: 14px;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
@@ -224,7 +222,6 @@
   </div>
 
   <script>
-    // Helper function to prepare clean read-only version of the filled form
     function createCleanExportElement() {
       const container = document.getElementById('biodata-content').cloneNode(true);
       const btnGroup = container.querySelector('#action-buttons');
@@ -247,24 +244,27 @@
       return container;
     }
 
-    // 1. Direct PDF Download (No print popup)
     function saveAsPDF() {
+      if (typeof html2pdf === 'undefined') {
+        alert("PDF generator is still loading. Please check your internet connection and try again in 2 seconds.");
+        return;
+      }
+
       const exportElement = createCleanExportElement();
       const nameVal = document.getElementById('fullName').value.trim() || 'Marriage_Biodata';
       const fileName = nameVal.replace(/\s+/g, '_') + '.pdf';
 
       const options = {
-        margin:,
-        filename:     fileName,
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#fff8fa' },
-        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        margin: 10,
+        filename: fileName,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#fff8fa' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 
       html2pdf().set(options).from(exportElement).save();
     }
 
-    // 2. Direct Word (.doc) Download
     function saveAsWord() {
       const container = createCleanExportElement();
 
@@ -296,7 +296,11 @@
       URL.revokeObjectURL(url);
     }
 
-    // 3. Download standalone HTML form
     function downloadFormHTML() {
       const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });L.createObjectURL(blob);
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "marrypanda_biodata_form.html";
+      document.body.appendChild(a);
