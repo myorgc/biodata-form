@@ -28,7 +28,7 @@
     .header img {
       max-width: 180px;
       height: auto;
-      margin-bottom: 15px;
+      margin-bottom: 10px;
     }
     .intro-box {
       background-color: #fff5f8;
@@ -71,6 +71,14 @@
       outline: none;
       border-color: #d9386a;
     }
+    .photo-preview {
+      margin-top: 10px;
+      max-width: 120px;
+      max-height: 140px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      display: none;
+    }
     .row {
       display: flex;
       gap: 15px;
@@ -80,25 +88,34 @@
     }
     .btn-group {
       display: flex;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: 25px;
     }
     button {
       flex: 1;
+      min-width: 180px;
       padding: 12px;
       border: none;
       border-radius: 6px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s;
     }
-    .btn-download {
-      background-color: #d9386a;
+    .btn-word {
+      background-color: #2b579a;
       color: white;
     }
-    .btn-download:hover {
-      background-color: #b82955;
+    .btn-word:hover {
+      background-color: #1e3f72;
+    }
+    .btn-txt {
+      background-color: #555555;
+      color: white;
+    }
+    .btn-txt:hover {
+      background-color: #333333;
     }
     .btn-whatsapp {
       background-color: #25D366;
@@ -122,14 +139,14 @@
       <img src="https://marrypanda.com" alt="MarryPanda Logo" />
     </div>
 
-    <!-- Requested Top Instructions -->
+    <!-- Updated Top Instructions -->
     <div class="intro-box">
-      <p><strong>Ready to get started?</strong> Just fill out this quick form and share it with us via:</p>
-      <p><strong>शुरू करने के लिए तैयार हैं?</strong> बस यह छोटा सा फॉर्म भरें और हमें इसके माध्यम से भेजें:</p>
+      <p>Ready to get started? Just fill out this quick form, attach a recent, clear photo, and share it with us via:</p>
+      <p>शुरू करने के लिए तैयार हैं? बस यह छोटा सा फॉर्म भरें, अपनी एक हाल की स्पष्ट फोटो संलग्न करें, और हमें इसके माध्यम से भेजें:</p>
       <hr style="border: 0; border-top: 1px solid #f0d0dc; margin: 10px 0;" />
       <p>🟢 <strong>WhatsApp / व्हाट्सएप:</strong> Send to / भेजें: <a href="https://wa.me" target="_blank">9076108089</a></p>
       <p>📧 <strong>Email / ईमेल:</strong> Send to / भेजें: <a href="mailto:info@marrypanda.com">info@marrypanda.com</a></p>
-      <p>🌐 <strong>Website / वेबसाइट:</strong> Register directly at / सीधे पंजीकरण करें: <a href="https://marrypanda.com/" target="_blank">https://marrypanda.com/</a></p>
+      <p>🌐 <strong>Website / वेबसाइट:</strong> Register directly at / सीधे पंजीकरण करें: <a href="https://marrypanda.com" target="_blank">https://marrypanda.com</a></p>
     </div>
 
     <!-- Matrimony Quick Form -->
@@ -198,19 +215,49 @@
         </div>
       </div>
 
+      <!-- Photo Attachment Input -->
+      <div class="form-group">
+        <label for="photo">Attach Recent Clear Photo / हाल की स्पष्ट फोटो संलग्न करें</label>
+        <input type="file" id="photo" accept="image/*" onchange="previewPhoto(event)" />
+        <img id="photoPreview" class="photo-preview" alt="Photo Preview" />
+      </div>
+
       <div class="form-group">
         <label for="preferences">Partner Preferences / जीवनसाथी की पसंद</label>
         <textarea id="preferences" rows="3" placeholder="Any specific age, city, education, or community preference..."></textarea>
       </div>
 
       <div class="btn-group">
-        <button type="button" class="btn-download" onclick="downloadFilledForm()">📥 Download Filled Form (.html)</button>
-        <button type="button" class="btn-whatsapp" onclick="sendViaWhatsApp()">🟢 Send Directly on WhatsApp</button>
+        <button type="button" class="btn-word" onclick="downloadWordDoc()">📄 Save as Word Doc (.doc)</button>
+        <button type="button" class="btn-txt" onclick="downloadTextDoc()">📝 Save as Text Doc (.txt)</button>
+        <button type="button" class="btn-whatsapp" onclick="sendViaWhatsApp()">🟢 Share on WhatsApp</button>
       </div>
     </form>
   </div>
 
   <script>
+    let uploadedPhotoBase64 = "";
+    let uploadedPhotoName = "No photo attached";
+
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      const preview = document.getElementById('photoPreview');
+      if (file) {
+        uploadedPhotoName = file.name;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          uploadedPhotoBase64 = e.target.result;
+          preview.src = uploadedPhotoBase64;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        uploadedPhotoBase64 = "";
+        uploadedPhotoName = "No photo attached";
+        preview.style.display = 'none';
+      }
+    }
+
     function getFormData() {
       const form = document.getElementById('marryPandaForm');
       if (!form.reportValidity()) return null;
@@ -230,62 +277,96 @@
       };
     }
 
-    function downloadFilledForm() {
+    // Download as Word Document (.doc) with embedded photo
+    function downloadWordDoc() {
       const data = getFormData();
       if (!data) return;
 
-      const htmlContent = `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <title>MarryPanda Biodata - ${data.fullName}</title>
-  <style>
-    body { font-family: Arial, sans-serif; padding: 30px; color: #333; }
-    .card { max-width: 600px; margin: auto; border: 2px solid #d9386a; border-radius: 10px; padding: 25px; }
-    h2 { color: #d9386a; text-align: center; }
-    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-    td { padding: 10px; border-bottom: 1px solid #eee; }
-    td.label { font-weight: bold; width: 40%; color: #555; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div style="text-align:center;">
-      <img src="https://marrypanda.com" width="150" />
-    </div>
-    <h2>MarryPanda Registration Form</h2>
-    <table>
-      <tr><td class="label">Profile Created For:</td><td>${data.profileFor}</td></tr>
-      <tr><td class="label">Full Name:</td><td>${data.fullName}</td></tr>
-      <tr><td class="label">Gender:</td><td>${data.gender}</td></tr>
-      <tr><td class="label">Age:</td><td>${data.age} Years</td></tr>
-      <tr><td class="label">Religion / Caste:</td><td>${data.caste}</td></tr>
-      <tr><td class="label">City:</td><td>${data.city}</td></tr>
-      <tr><td class="label">Education:</td><td>${data.education}</td></tr>
-      <tr><td class="label">Profession:</td><td>${data.profession}</td></tr>
-      <tr><td class="label">Contact Number:</td><td>${data.phone}</td></tr>
-      <tr><td class="label">Email:</td><td>${data.email}</td></tr>
-      <tr><td class="label">Partner Preferences:</td><td>${data.preferences}</td></tr>
-    </table>
-    <p style="margin-top:20px; font-size:13px; color:#666; text-align:center;">
-      Share via WhatsApp: 9076108089 | Email: info@marrypanda.com | https://marrypanda.com/
-    </p>
-  </div>
-</body>
-</html>`;
+      const photoSection = uploadedPhotoBase64 
+        ? `<div style="text-align:center; margin-bottom:15px;">
+             <img src="${uploadedPhotoBase64}" width="150" style="border:1px solid #ccc; border-radius:6px;" />
+           </div>`
+        : `<p style="text-align:center; color:#777;"><em>(Photo not attached in form — please attach separately when sending)</em></p>`;
 
-      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const wordHtml = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' 
+              xmlns:w='urn:schemas-microsoft-com:office:word' 
+              xmlns='http://w3.org'>
+        <head><meta charset='utf-8'><title>MarryPanda Biodata</title></head>
+        <body style="font-family: Arial, sans-serif; color: #333;">
+          <h2 style="color: #d9386a; text-align: center;">MarryPanda Registration Form</h2>
+          ${photoSection}
+          <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; border-color: #dddddd;">
+            <tr><td style="width: 40%; font-weight: bold; background-color: #fff5f8;">Profile Created For</td><td>${data.profileFor}</td></tr>
+            <tr><td style="font-weight: bold; background-color: #fff5f8;">Full Name</td><td>${data.fullName}</td></tr>
+            <tr><td style="font-weight: bold; background-color: #fff5f8;">Gender</td><td>${data.gender}</td></tr>
+            <tr><td style="font-weight: bold; background-color: #fff5f8;">Age</td><td>${data.age} Years</td></tr>
+            <tr><td style="font-weight: bold; background-color: #fff5f8;">Religion / Caste</td><td>${data.caste}</td></tr>
+            <tr><td style="font-weight: bold; background-color: #fff5f8;">Current City</td><td>${data.city}</td></tr>
+            <tr><td style="font-weight: bold; background-color: #fff5f8;">Education</td><td>${data.education}</td></tr>
+            <tr><td style="font-weight: bold; background-color: #fff5f8;">Profession</td><td>${data.profession}</td></tr>
+            <tr><td style="font-weight: bold; background-color: #fff5f8;">Contact / WhatsApp</td><td>${data.phone}</td></tr>
+            <tr><td style="font-weight: bold; background-color: #fff5f8;">Email Address</td><td>${data.email}</td></tr>
+            <tr><td style="font-weight: bold; background-color: #fff5f8;">Partner Preferences</td><td>${data.preferences}</td></tr>
+          </table>
+          <p style="margin-top: 20px; font-size: 12px; color: #555; text-align: center;">
+            Share via WhatsApp: 9076108089 | Email: info@marrypanda.com | Website: https://marrypanda.com
+          </p>
+        </body>
+        </html>`;
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+      triggerDownload(blob, `MarryPanda_${data.fullName.replace(/\s+/g, '_')}.doc`);
+    }
+
+    // Download as Plain Text Document (.txt)
+    function downloadTextDoc() {
+      const data = getFormData();
+      if (!data) return;
+
+      const textContent = 
+`==================================================
+         MARRYPANDA REGISTRATION FORM
+==================================================
+
+Profile Created For : ${data.profileFor}
+Full Name           : ${data.fullName}
+Gender              : ${data.gender}
+Age                 : ${data.age} Years
+Religion / Caste    : ${data.caste}
+Current City        : ${data.city}
+Education           : ${data.education}
+Profession          : ${data.profession}
+Contact / WhatsApp  : ${data.phone}
+Email Address       : ${data.email}
+Attached Photo File : ${uploadedPhotoName}
+
+Partner Preferences:
+${data.preferences}
+
+--------------------------------------------------
+Share this form & your clear photo with us via:
+WhatsApp : 9076108089
+Email    : info@marrypanda.com
+Website  : https://marrypanda.com
+==================================================`;
+
+      const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+      triggerDownload(blob, `MarryPanda_${data.fullName.replace(/\s+/g, '_')}.txt`);
+    }
+
+    function triggerDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `MarryPanda_${data.fullName.replace(/\s+/g, '_')}.html`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
+    // Share text directly to WhatsApp
     function sendViaWhatsApp() {
       const data = getFormData();
       if (!data) return;
@@ -301,7 +382,8 @@
         `• *Profession:* ${data.profession}%0A` +
         `• *Phone:* ${data.phone}%0A` +
         `• *Email:* ${data.email}%0A` +
-        `• *Preferences:* ${data.preferences}`;
+        `• *Preferences:* ${data.preferences}%0A%0A` +
+        `_(Attaching my recent clear photo below)_`;
 
       window.open(`https://wa.me{message}`, '_blank');
     }
