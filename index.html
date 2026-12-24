@@ -655,6 +655,50 @@ Facebook: https://www.facebook.com/profile.php?id=61593780397913`;
   const text = encodeURIComponent(buildSummary(fields));
   window.open("https://whatsapp.com" + text, "_blank");
 }
+
+     function buildSummaryText(data) {
+      return [
+        "*MARRYPANDA.COM - MATRIMONIAL BIO-DATA*",
+        "• Full Name: " + data.fullName,
+        "• DOB & Time: " + data.dobTime,
+        "• Height: " + data.height,
+        "• Mother Tongue: " + data.motherTongue,
+        "• Caste & Gotra: " + data.casteGotra,
+        "• Marital Status: " + data.maritalStatus,
+        "• Complexion: " + data.complexion,
+        "• Education: " + data.education,
+        "• Job Title: " + data.jobTitle,
+        "• Company: " + data.companyName,
+        "• Annual Income: " + data.annualIncome,
+        "• Parents Occupation: " + data.parentsOccupation,
+        "• Siblings: " + data.siblingsStatus,
+        "• Partner Age & Height: " + data.prefAgeHeight,
+        "• Preferred Caste: " + data.prefCaste,
+        "• Dietary Choice: " + data.dietary,
+        "• Edu & Location Choice: " + data.prefEduLocation,
+        "• Address: " + data.currentAddress,
+        "• Contact Person: " + data.contactPerson,
+        "• Photos Attached: " + data.photosAttached
+      ].join("\n");
+    }
+
+    function downloadTextDoc() {
+      const data = getFormData();
+      if (!data) return;
+      const blob = new Blob([buildSummaryText(data)], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = data.fullName.trim().replace(/\s+/g, '_') + '_Biodata.txt';
+      a.click();
+    }
+
+    function sendViaWhatsApp() {
+      const data = getFormData();
+      if (!data) return;
+      downloadWordDoc();
+      const text = encodeURIComponent(buildSummaryText(data));
+      window.open("https://whatsapp.com" + text, "_blank");
+    }
   </script>
 
 </body>
