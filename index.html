@@ -36,6 +36,17 @@
       border: 3px double #c2185b;
       box-shadow: 0 8px 24px rgba(136, 14, 79, 0.15);
     }
+    .logo-wrapper {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .logo-wrapper img {
+      max-width: 170px;
+      height: auto;
+      border-radius: 12px;
+      border: 2px solid #f48fb1;
+      box-shadow: 0 4px 12px rgba(173, 20, 87, 0.15);
+    }
     .header-ornament {
       text-align: center;
       color: #ad1457;
@@ -142,6 +153,9 @@
   </div>
 
   <div class="form-container" id="biodata-content">
+    <div class="logo-wrapper">
+      <img src="marrypanda_logo.png" alt="MarryPanda.com Logo" id="brand-logo">
+    </div>
     <div class="header-ornament">॥ श्री गणेशाय नमः ॥</div>
     <h1>विवाह बायोडाटा / Marriage Biodata</h1>
     <div class="subtitle-divider">✦ ✦ ✦</div>
@@ -246,11 +260,19 @@
 
     function saveAsPDF() {
       if (typeof html2pdf === 'undefined') {
-        alert("PDF generator is still loading. Please check your internet connection and try again in 2 seconds.");
+        alert("PDF library is still loading. Please check your internet connection and try again.");
         return;
       }
 
       const exportElement = createCleanExportElement();
+      const wrapper = document.createElement('div');
+      wrapper.style.position = 'fixed';
+      wrapper.style.left = '-9999px';
+      wrapper.style.top = '0';
+      wrapper.style.width = '750px';
+      wrapper.appendChild(exportElement);
+      document.body.appendChild(wrapper);
+
       const nameVal = document.getElementById('fullName').value.trim() || 'Marriage_Biodata';
       const fileName = nameVal.replace(/\s+/g, '_') + '.pdf';
 
@@ -262,11 +284,20 @@
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 
-      html2pdf().set(options).from(exportElement).save();
+      html2pdf().set(options).from(exportElement).save().then(() => {
+        document.body.removeChild(wrapper);
+      });
     }
 
     function saveAsWord() {
       const container = createCleanExportElement();
+
+      // Convert relative logo path to full URL so Word displays the image
+      const logoImg = container.querySelector('#brand-logo');
+      if (logoImg) {
+        logoImg.src = new URL('marrypanda_logo.png', window.location.href).href;
+        logoImg.width = 140;
+      }
 
       container.querySelectorAll('h2').forEach(h2 => {
         h2.style.backgroundColor = "#f8bbd0";
@@ -278,29 +309,3 @@
       const wordHTML = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org'>
         <head><meta charset='utf-8'><title>Biodata</title></head>
-        <body style="font-family: Georgia, serif; background-color: #fff8fa; color: #1f1218; padding: 20px; border: 2px solid #c2185b;">
-          ${container.innerHTML}
-        </body>
-        </html>
-      `;
-
-      const blob = new Blob(['\ufeff', wordHTML], { type: 'application/msword;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const nameVal = document.getElementById('fullName').value.trim() || 'Marriage_Biodata';
-      a.href = url;
-      a.download = nameVal.replace(/\s+/g, '_') + '.doc';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function downloadFormHTML() {
-      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "marrypanda_biodata_form.html";
-      document.body.appendChild(a);
