@@ -59,6 +59,7 @@
     .btn-group {
       margin-top: 25px;
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
     }
     button {
@@ -68,27 +69,35 @@
       cursor: pointer;
       font-size: 15px;
       font-weight: bold;
-    }
-    .btn-download {
-      background-color: #0066cc;
       color: white;
     }
-    .btn-print {
-      background-color: #28a745;
-      color: white;
+    .btn-word {
+      background-color: #2b579a;
+    }
+    .btn-pdf {
+      background-color: #d9534f;
+    }
+    .btn-html {
+      background-color: #555;
     }
     @media print {
-      .download-bar, .btn-group { display: none; }
-      body { background: white; margin: 0; }
-      .form-container { box-shadow: none; }
+      .download-bar, .btn-group { display: none !important; }
+      body { background: white; margin: 0; padding: 0; }
+      .form-container { box-shadow: none; padding: 0; }
+      input, select, textarea {
+        border: none;
+        border-bottom: 1px solid #ccc;
+        padding-left: 0;
+        appearance: none;
+      }
     }
   </style>
 </head>
 <body>
 
   <div class="download-bar">
-    Your download should start automatically. 
-    <a id="dl" href="#" onclick="downloadFormHTML(); return false;">Click here if it doesn't</a>.
+    Your form download should start automatically. 
+    <a id="dl" href="#" onclick="downloadFormHTML(); return false;">Click here to download blank form</a>.
   </div>
 
   <div class="form-container" id="biodata-content">
@@ -97,78 +106,124 @@
     <h2>1. व्यक्तिगत विवरण / Personal Details</h2>
     <div class="form-group">
       <label>पूरा नाम / Full Name:</label>
-      <input type="text" placeholder="Enter full name">
+      <input type="text" id="fullName" placeholder="Enter full name">
     </div>
     <div class="form-group">
       <label>जन्म तिथि / Date of Birth:</label>
-      <input type="date">
+      <input type="date" id="dob">
     </div>
     <div class="form-group">
       <label>जन्म समय और स्थान / Birth Time & Place:</label>
-      <input type="text" placeholder="e.g., 10:30 AM, Mumbai">
+      <input type="text" id="birthPlace" placeholder="e.g., 10:30 AM, Mumbai">
     </div>
     <div class="form-group">
       <label>ऊंचाई / Height:</label>
-      <input type="text" placeholder="e.g., 5 ft 8 in">
+      <input type="text" id="height" placeholder="e.g., 5 ft 8 in">
     </div>
     <div class="form-group">
       <label>गोत्र / Gotra:</label>
-      <input type="text">
+      <input type="text" id="gotra">
     </div>
     <div class="form-group">
       <label>मांगलिक / Manglik:</label>
-      <select>
-        <option value="No">नहीं / No</option>
-        <option value="Yes">हाँ / Yes</option>
-        <option value="Partial">आंशिक / Partial</option>
+      <select id="manglik">
+        <option value="नहीं / No">नहीं / No</option>
+        <option value="हाँ / Yes">हाँ / Yes</option>
+        <option value="आंशिक / Partial">आंशिक / Partial</option>
       </select>
     </div>
 
     <h2>2. शिक्षा और व्यवसाय / Education & Occupation</h2>
     <div class="form-group">
       <label>शिक्षा / Highest Education:</label>
-      <input type="text" placeholder="e.g., B.Tech, MBA">
+      <input type="text" id="education" placeholder="e.g., B.Tech, MBA">
     </div>
     <div class="form-group">
       <label>व्यवसाय / Occupation & Company:</label>
-      <input type="text" placeholder="e.g., Software Engineer at TCS">
+      <input type="text" id="occupation" placeholder="e.g., Software Engineer at TCS">
     </div>
     <div class="form-group">
       <label>वार्षिक आय / Annual Income:</label>
-      <input type="text" placeholder="e.g., 12 LPA">
+      <input type="text" id="income" placeholder="e.g., 12 LPA">
     </div>
 
     <h2>3. पारिवारिक विवरण / Family Details</h2>
     <div class="form-group">
       <label>पिता का नाम और व्यवसाय / Father's Name & Occupation:</label>
-      <input type="text">
+      <input type="text" id="father">
     </div>
     <div class="form-group">
       <label>माता का नाम और व्यवसाय / Mother's Name & Occupation:</label>
-      <input type="text">
+      <input type="text" id="mother">
     </div>
     <div class="form-group">
       <label>भाई-बहन / Siblings:</label>
-      <input type="text" placeholder="e.g., 1 Elder Brother (Married), 1 Younger Sister">
+      <input type="text" id="siblings" placeholder="e.g., 1 Elder Brother (Married), 1 Younger Sister">
     </div>
 
     <h2>4. संपर्क विवरण / Contact Details</h2>
     <div class="form-group">
       <label>मोबाइल नंबर / Contact Number:</label>
-      <input type="tel" placeholder="+91">
+      <input type="tel" id="phone" placeholder="+91">
     </div>
     <div class="form-group">
       <label>पता / Residential Address:</label>
-      <textarea rows="3"></textarea>
+      <textarea id="address" rows="3"></textarea>
     </div>
 
     <div class="btn-group">
-      <button type="button" class="btn-download" onclick="downloadFormHTML()">Download HTML Form</button>
-      <button type="button" class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+      <button type="button" class="btn-word" onclick="saveAsWord()">Save as Word (.doc)</button>
+      <button type="button" class="btn-pdf" onclick="saveAsPDF()">Save as PDF</button>
+      <button type="button" class="btn-html" onclick="downloadFormHTML()">Download HTML Form</button>
     </div>
   </div>
 
   <script>
+    // 1. Save filled data as a Microsoft Word (.doc) file
+    function saveAsWord() {
+      const container = document.getElementById('biodata-content').cloneNode(true);
+      
+      // Remove buttons from the exported Word file
+      const btnGroup = container.querySelector('.btn-group');
+      if (btnGroup) btnGroup.remove();
+
+      // Replace input boxes, dropdowns, and textareas with the user's typed text
+      const originalInputs = document.querySelectorAll('#biodata-content input, #biodata-content select, #biodata-content textarea');
+      const clonedInputs = container.querySelectorAll('input, select, textarea');
+
+      originalInputs.forEach((orig, index) => {
+        const span = document.createElement('div');
+        span.style.padding = "4px 0 10px 0";
+        span.style.borderBottom = "1px solid #ddd";
+        span.innerText = orig.value || "—";
+        clonedInputs[index].parentNode.replaceChild(span, clonedInputs[index]);
+      });
+
+      const wordHTML = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org'>
+        <head><meta charset='utf-8'><title>Biodata</title></head>
+        <body style="font-family: Arial, sans-serif;">${container.innerHTML}</body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', wordHTML], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const nameVal = document.getElementById('fullName').value.trim() || 'Marriage_Biodata';
+      a.href = url;
+      a.download = nameVal.replace(/\s+/g, '_') + '.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // 2. Save as PDF (opens browser PDF save dialog cleanly)
+    function saveAsPDF() {
+      window.print();
+    }
+
+    // 3. Download standalone HTML form
     function downloadFormHTML() {
       const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
@@ -182,7 +237,7 @@
       URL.revokeObjectURL(url);
     }
 
-    // Automatically download when the page loads
+    // Automatically download the blank HTML form when the page loads
     window.addEventListener("load", function() {
       downloadFormHTML();
     });
