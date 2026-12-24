@@ -519,11 +519,7 @@
       a.href = URL.createObjectURL(blob);
       a.download = data.fullName.trim().replace(/\s+/g, '_') + '_Biodata.doc';
       a.click();
-      <!--
-      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
-      triggerDownload(blob, `MarryPanda_Biodata_${data.fullName.replace(/\s+/g, '_')}.doc`);
-      -->
-        
+           
     }
 
     function downloadTextDoc() {
