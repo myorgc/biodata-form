@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarryPanda - Quick Registration Form</title>
+  <title>MARRYPANDA.COM - Matrimonial Bio-Data Form</title>
   <style>
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -13,13 +13,13 @@
       padding: 20px;
     }
     .container {
-      max-width: 650px;
+      max-width: 750px;
       margin: 0 auto;
       background: #ffffff;
       padding: 30px;
       border-radius: 12px;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-      border-top: 5px solid #d9386a;
+      border-top: 6px solid #d9386a;
     }
     .header {
       text-align: center;
@@ -28,19 +28,35 @@
     .header img {
       max-width: 180px;
       height: auto;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-size: 20px;
+      color: #d9386a;
+      margin: 5px 0;
+    }
+    .tagline {
+      font-size: 15px;
+      font-weight: 600;
+      color: #555;
+      margin: 4px 0;
+    }
+    .sub-tagline {
+      font-size: 14px;
+      color: #666;
+      margin-top: 8px;
     }
     .intro-box {
       background-color: #fff5f8;
       border: 1px solid #f5c6d6;
       border-radius: 8px;
-      padding: 15px 20px;
+      padding: 16px 20px;
       margin-bottom: 25px;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.6;
     }
     .intro-box p {
-      margin: 6px 0;
+      margin: 5px 0;
     }
     .intro-box a {
       color: #d9386a;
@@ -50,16 +66,32 @@
     .intro-box a:hover {
       text-decoration: underline;
     }
+    .section-title {
+      background-color: #d9386a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 25px 0 15px 0;
+      letter-spacing: 0.4px;
+    }
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     label {
       display: block;
       font-weight: 600;
       margin-bottom: 6px;
-      font-size: 14px;
+      font-size: 13.5px;
+      color: #222;
     }
-    input, select, textarea {
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="file"],
+    select,
+    textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #ccc;
@@ -71,13 +103,22 @@
       outline: none;
       border-color: #d9386a;
     }
-    .photo-preview {
-      margin-top: 10px;
-      max-width: 120px;
-      max-height: 140px;
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 8px 10px;
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
       border-radius: 6px;
-      border: 1px solid #ddd;
-      display: none;
+    }
+    .radio-group label {
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      cursor: pointer;
     }
     .row {
       display: flex;
@@ -85,6 +126,14 @@
     }
     .row .form-group {
       flex: 1;
+    }
+    .photo-preview {
+      margin-top: 10px;
+      max-width: 130px;
+      max-height: 150px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      display: none;
     }
     .btn-group {
       display: flex;
@@ -94,8 +143,8 @@
     }
     button {
       flex: 1;
-      min-width: 180px;
-      padding: 12px;
+      min-width: 190px;
+      padding: 13px;
       border: none;
       border-radius: 6px;
       font-size: 14px;
@@ -124,7 +173,27 @@
     .btn-whatsapp:hover {
       background-color: #1ebe5d;
     }
-    @media (max-width: 500px) {
+    .social-footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px solid #f5c6d6;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+    .social-footer h3 {
+      color: #d9386a;
+      margin-top: 0;
+      font-size: 15px;
+    }
+    .social-footer a {
+      color: #2b579a;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .social-footer a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 600px) {
       .row, .btn-group {
         flex-direction: column;
       }
@@ -134,116 +203,203 @@
 <body>
 
   <div class="container">
-    <!-- Logo Section -->
+    <!-- Logo & Title Header -->
     <div class="header">
       <img src="https://marrypanda.com" alt="MarryPanda Logo" />
+      <h1>MARRYPANDA.COM - MATRIMONIAL BIO-DATA FORM / वैवाहिक बायो-डेटा फॉर्म</h1>
+      <div class="tagline">"Better Matches, Happier Tomorrows" / "बेहतर रिश्ते, खुशहाल कल"</div>
+      <div class="sub-tagline">
+        Share your details — we will handle the rest!<br />
+        अपनी जानकारी साझा करें — बाकी सब हम संभाल लेंगे!
+      </div>
     </div>
 
-    <!-- Updated Top Instructions -->
+    <!-- Instructions Box -->
     <div class="intro-box">
+      <p><strong>Choose Your Preferred Way to Register / पंजीकरण का पसंदीदा तरीका चुनें:</strong></p>
       <p>Ready to get started? Just fill out this quick form, attach a recent, clear photo, and share it with us via:</p>
       <p>शुरू करने के लिए तैयार हैं? बस यह छोटा सा फॉर्म भरें, अपनी एक हाल की स्पष्ट फोटो संलग्न करें, और हमें इसके माध्यम से भेजें:</p>
       <hr style="border: 0; border-top: 1px solid #f0d0dc; margin: 10px 0;" />
       <p>🟢 <strong>WhatsApp / व्हाट्सएप:</strong> Send to / भेजें: <a href="https://wa.me" target="_blank">9076108089</a></p>
       <p>📧 <strong>Email / ईमेल:</strong> Send to / भेजें: <a href="mailto:info@marrypanda.com">info@marrypanda.com</a></p>
-      <p>🌐 <strong>Website / वेबसाइट:</strong> Register directly at / सीधे पंजीकरण करें: <a href="https://marrypanda.com" target="_blank">https://marrypanda.com</a></p>
+      <p>🌐 <strong>Website / वेबसाइट:</strong> Register directly at / सीधे पंजीकरण करें: <a href="https://marrypanda.com/" target="_blank">https://marrypanda.com/</a></p>
+      <p style="margin-top: 10px; font-size: 13px; color: #555;">
+        <em>(Note: Please attach your best recent photos when sharing via WhatsApp or Email.)</em><br />
+        <em>(नोट: व्हाट्सएप या ईमेल के माध्यम से भेजते समय कृपया अपनी हाल की बेहतरीन तस्वीरें संलग्न करें।)</em>
+      </p>
     </div>
 
-    <!-- Matrimony Quick Form -->
     <form id="marryPandaForm">
+      <!-- SECTION 1: PERSONAL INFO -->
+      <div class="section-title">PERSONAL INFO / व्यक्तिगत जानकारी</div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="fullName">Full Name / पूरा नाम *</label>
+          <input type="text" id="fullName" placeholder="Enter full name" required />
+        </div>
+        <div class="form-group">
+          <label for="dobTime">Date & Time of Birth / जन्म तिथि और समय *</label>
+          <input type="text" id="dobTime" placeholder="e.g., 15 Aug 1995, 10:30 AM" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="height">Height / लंबाई (कद)</label>
+          <input type="text" id="height" placeholder="e.g., 5 ft 8 in" />
+        </div>
+        <div class="form-group">
+          <label for="motherTongue">Mother Tongue / मातृभाषा</label>
+          <input type="text" id="motherTongue" placeholder="e.g., Hindi, Marathi, Gujarati" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="casteGotra">Caste & Gotra / जाति और गोत्र</label>
+          <input type="text" id="casteGotra" placeholder="e.g., Brahmin / Kashyap" />
+        </div>
+        <div class="form-group">
+          <label for="complexion">Complexion / रंग-रूप</label>
+          <input type="text" id="complexion" placeholder="e.g., Fair, Wheatish" />
+        </div>
+      </div>
+
       <div class="form-group">
-        <label for="profileFor">Profile Created For / प्रोफ़ाइल किसके लिए है *</label>
-        <select id="profileFor" required>
-          <option value="Self">Self / स्वयं</option>
-          <option value="Son">Son / पुत्र</option>
-          <option value="Daughter">Daughter / पुत्री</option>
-          <option value="Brother">Brother / भाई</option>
-          <option value="Sister">Sister / बहन</option>
-          <option value="Relative/Friend">Relative or Friend / रिश्तेदार या मित्र</option>
-        </select>
+        <label>Marital Status / वैवाहिक स्थिति *</label>
+        <div class="radio-group">
+          <label><input type="radio" name="maritalStatus" value="Single (अविवाहित)" checked /> Single (अविवाहित)</label>
+          <label><input type="radio" name="maritalStatus" value="Second Marriage (दूसरी शादी)" /> Second Marriage (दूसरी शादी)</label>
+          <label><input type="radio" name="maritalStatus" value="Separated (अलग रह रहे)" /> Separated (अलग रह रहे)</label>
+          <label><input type="radio" name="maritalStatus" value="Divorced (तलाकशुदा)" /> Divorced (तलाकशुदा)</label>
+          <label><input type="radio" name="maritalStatus" value="Widowed (विधवा/विधुर)" /> Widowed (विधवा/विधुर)</label>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label for="fullName">Full Name / पूरा नाम *</label>
-        <input type="text" id="fullName" placeholder="Enter candidate's full name" required />
-      </div>
+      <!-- SECTION 2: CAREER DETAILS -->
+      <div class="section-title">CAREER DETAILS / करियर विवरण</div>
 
       <div class="row">
         <div class="form-group">
-          <label for="gender">Gender / लिंग *</label>
-          <select id="gender" required>
-            <option value="Bride (Female)">Bride / वधू</option>
-            <option value="Groom (Male)">Groom / वर</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="age">Age / आयु *</label>
-          <input type="number" id="age" min="18" max="70" placeholder="e.g., 27" required />
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="form-group">
-          <label for="caste">Religion / Caste (धर्म / जाति)</label>
-          <input type="text" id="caste" placeholder="e.g., Hindu, Brahmin, Patel..." />
-        </div>
-        <div class="form-group">
-          <label for="city">Current City / वर्तमान शहर *</label>
-          <input type="text" id="city" placeholder="e.g., Mumbai, Delhi, Pune" required />
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="form-group">
-          <label for="education">Education / शिक्षा</label>
+          <label for="education">Highest Education / उच्चतम शिक्षा</label>
           <input type="text" id="education" placeholder="e.g., MBA, B.Tech, MBBS" />
         </div>
         <div class="form-group">
-          <label for="profession">Profession / व्यवसाय</label>
-          <input type="text" id="profession" placeholder="e.g., Software Engineer, Doctor" />
+          <label for="jobTitle">Job Title / पद (जॉब टाइटल)</label>
+          <input type="text" id="jobTitle" placeholder="e.g., Senior Manager, Doctor" />
         </div>
       </div>
 
       <div class="row">
         <div class="form-group">
-          <label for="phone">Contact / WhatsApp Number *</label>
-          <input type="tel" id="phone" placeholder="Enter mobile number" required />
+          <label for="companyName">Company Name / कंपनी का नाम</label>
+          <input type="text" id="companyName" placeholder="Enter company or business name" />
         </div>
         <div class="form-group">
-          <label for="email">Email Address / ईमेल</label>
-          <input type="email" id="email" placeholder="Enter email address" />
+          <label for="annualIncome">Annual Income / वार्षिक आय</label>
+          <input type="text" id="annualIncome" placeholder="e.g., 12 LPA" />
         </div>
       </div>
 
-      <!-- Photo Attachment Input -->
+      <!-- SECTION 3: FAMILY BACKGROUND -->
+      <div class="section-title">FAMILY BACKGROUND / पारिवारिक पृष्ठभूमि</div>
+
       <div class="form-group">
-        <label for="photo">Attach Recent Clear Photo / हाल की स्पष्ट फोटो संलग्न करें</label>
-        <input type="file" id="photo" accept="image/*" onchange="previewPhoto(event)" />
-        <img id="photoPreview" class="photo-preview" alt="Photo Preview" />
+        <label for="parentsOccupation">Father & Mother's Occupation / माता-पिता का व्यवसाय</label>
+        <input type="text" id="parentsOccupation" placeholder="e.g., Father: Businessman, Mother: Homemaker" />
       </div>
 
       <div class="form-group">
-        <label for="preferences">Partner Preferences / जीवनसाथी की पसंद</label>
-        <textarea id="preferences" rows="3" placeholder="Any specific age, city, education, or community preference..."></textarea>
+        <label for="siblingsStatus">Siblings Status / भाई-बहनों की स्थिति</label>
+        <input type="text" id="siblingsStatus" placeholder="e.g., 1 Elder Brother (Married), 1 Younger Sister (Unmarried)" />
       </div>
 
+      <!-- SECTION 4: PARTNER PREFERENCES -->
+      <div class="section-title">PARTNER PREFERENCES / जीवनसाथी की पसंद</div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="prefAgeHeight">Age & Height Range / आयु और लंबाई की सीमा</label>
+          <input type="text" id="prefAgeHeight" placeholder="e.g., 25–30 yrs, 5'4&quot;–5'10&quot;" />
+        </div>
+        <div class="form-group">
+          <label for="prefCaste">Caste Preferred / पसंदीदा जाति</label>
+          <input type="text" id="prefCaste" placeholder="e.g., Same Caste / No Bar" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Dietary Choices / खान-पान की पसंद</label>
+        <div class="radio-group">
+          <label><input type="radio" name="dietary" value="Veg (शाकाहारी)" checked /> Veg (शाकाहारी)</label>
+          <label><input type="radio" name="dietary" value="Non-Veg (मांसाहारी)" /> Non-Veg (मांसाहारी)</label>
+          <label><input type="radio" name="dietary" value="Eggetarian (अंडाहारी)" /> Eggetarian (अंडाहारी)</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="prefEduLocation">Education & Location Choice / शिक्षा और स्थान की पसंद</label>
+        <input type="text" id="prefEduLocation" placeholder="e.g., Graduate/Postgraduate, Mumbai / Pune / Delhi" />
+      </div>
+
+      <!-- SECTION 5: CONTACT & PHOTOS -->
+      <div class="section-title">CONTACT & PHOTOS / संपर्क और तस्वीरें</div>
+
+      <div class="form-group">
+        <label for="currentAddress">Current Address / वर्तमान पता *</label>
+        <textarea id="currentAddress" rows="2" placeholder="Enter full residential city & address" required></textarea>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="contactPerson">Contact Person Name & Number / संपर्क व्यक्ति का नाम और नंबर *</label>
+          <input type="text" id="contactPerson" placeholder="e.g., Rajesh Sharma - 98XXXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label>Best Photos Attached / बेहतरीन तस्वीरें संलग्न हैं</label>
+          <div class="radio-group">
+            <label><input type="radio" name="photosAttached" value="Yes (हाँ)" id="photoYes" /> Yes (हाँ)</label>
+            <label><input type="radio" name="photosAttached" value="No (नहीं)" id="photoNo" checked /> No (नहीं)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="photoFile">Upload Recent Clear Photo / हाल की स्पष्ट फोटो अपलोड करें (Embeds in Word Doc)</label>
+        <input type="file" id="photoFile" accept="image/*" onchange="previewPhoto(event)" />
+        <img id="photoPreview" class="photo-preview" alt="Uploaded Photo Preview" />
+      </div>
+
+      <!-- Download & Share Buttons -->
       <div class="btn-group">
         <button type="button" class="btn-word" onclick="downloadWordDoc()">📄 Save as Word Doc (.doc)</button>
         <button type="button" class="btn-txt" onclick="downloadTextDoc()">📝 Save as Text Doc (.txt)</button>
         <button type="button" class="btn-whatsapp" onclick="sendViaWhatsApp()">🟢 Share on WhatsApp</button>
       </div>
     </form>
+
+    <!-- CONNECT WITH US FOOTER -->
+    <div class="social-footer">
+      <h3>CONNECT WITH US / हमसे जुड़ें</h3>
+      <p><strong>YouTube Channel / यूट्यूब चैनल:</strong><br />
+        • <a href="https://www.youtube.com/watch?v=3Yr1LlQ9Zcw" target="_blank">https://www.youtube.com/watch?v=3Yr1LlQ9Zcw</a><br />
+        • <a href="https://www.youtube.com/watch?v=A_-bddyL9bs" target="_blank">https://www.youtube.com/watch?v=A_-bddyL9bs</a><br />
+        • <a href="https://www.youtube.com/watch?v=gz41jWxp-8c" target="_blank">https://www.youtube.com/watch?v=gz41jWxp-8c</a>
+      </p>
+      <p><strong>Instagram / इंस्टाग्राम:</strong> <a href="https://www.instagram.com/marrypandaofficial?fqnt=MW5kdjZianoxMWoyaQ%3D%3D" target="_blank">https://www.instagram.com/marrypandaofficial</a></p>
+      <p><strong>Facebook / फेसबुक:</strong> <a href="https://www.facebook.com/profile.php?id=61593780397913" target="_blank">https://www.facebook.com/profile.php?id=61593780397913</a></p>
+    </div>
   </div>
 
   <script>
     let uploadedPhotoBase64 = "";
-    let uploadedPhotoName = "No photo attached";
 
     function previewPhoto(event) {
       const file = event.target.files[0];
       const preview = document.getElementById('photoPreview');
       if (file) {
-        uploadedPhotoName = file.name;
+        document.getElementById('photoYes').checked = true;
         const reader = new FileReader();
         reader.onload = function(e) {
           uploadedPhotoBase64 = e.target.result;
@@ -253,7 +409,7 @@
         reader.readAsDataURL(file);
       } else {
         uploadedPhotoBase64 = "";
-        uploadedPhotoName = "No photo attached";
+        document.getElementById('photoNo').checked = true;
         preview.style.display = 'none';
       }
     }
@@ -263,96 +419,166 @@
       if (!form.reportValidity()) return null;
 
       return {
-        profileFor: document.getElementById('profileFor').value,
         fullName: document.getElementById('fullName').value,
-        gender: document.getElementById('gender').value,
-        age: document.getElementById('age').value,
-        caste: document.getElementById('caste').value || 'Not specified',
-        city: document.getElementById('city').value,
+        dobTime: document.getElementById('dobTime').value,
+        height: document.getElementById('height').value || 'Not specified',
+        motherTongue: document.getElementById('motherTongue').value || 'Not specified',
+        casteGotra: document.getElementById('casteGotra').value || 'Not specified',
+        maritalStatus: document.querySelector('input[name="maritalStatus"]:checked').value,
+        complexion: document.getElementById('complexion').value || 'Not specified',
+
         education: document.getElementById('education').value || 'Not specified',
-        profession: document.getElementById('profession').value || 'Not specified',
-        phone: document.getElementById('phone').value,
-        email: document.getElementById('email').value || 'Not specified',
-        preferences: document.getElementById('preferences').value || 'None'
+        jobTitle: document.getElementById('jobTitle').value || 'Not specified',
+        companyName: document.getElementById('companyName').value || 'Not specified',
+        annualIncome: document.getElementById('annualIncome').value || 'Not specified',
+
+        parentsOccupation: document.getElementById('parentsOccupation').value || 'Not specified',
+        siblingsStatus: document.getElementById('siblingsStatus').value || 'Not specified',
+
+        prefAgeHeight: document.getElementById('prefAgeHeight').value || 'Not specified',
+        prefCaste: document.getElementById('prefCaste').value || 'Not specified',
+        dietary: document.querySelector('input[name="dietary"]:checked').value,
+        prefEduLocation: document.getElementById('prefEduLocation').value || 'Not specified',
+
+        currentAddress: document.getElementById('currentAddress').value,
+        contactPerson: document.getElementById('contactPerson').value,
+        photosAttached: document.querySelector('input[name="photosAttached"]:checked').value
       };
     }
 
-    // Download as Word Document (.doc) with embedded photo
     function downloadWordDoc() {
       const data = getFormData();
       if (!data) return;
 
-      const photoSection = uploadedPhotoBase64 
-        ? `<div style="text-align:center; margin-bottom:15px;">
+      const photoHtml = uploadedPhotoBase64
+        ? `<div style="text-align:center; margin:15px 0;">
              <img src="${uploadedPhotoBase64}" width="150" style="border:1px solid #ccc; border-radius:6px;" />
            </div>`
-        : `<p style="text-align:center; color:#777;"><em>(Photo not attached in form — please attach separately when sending)</em></p>`;
+        : '';
 
       const wordHtml = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' 
               xmlns:w='urn:schemas-microsoft-com:office:word' 
               xmlns='http://w3.org'>
-        <head><meta charset='utf-8'><title>MarryPanda Biodata</title></head>
-        <body style="font-family: Arial, sans-serif; color: #333;">
-          <h2 style="color: #d9386a; text-align: center;">MarryPanda Registration Form</h2>
-          ${photoSection}
-          <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; border-color: #dddddd;">
-            <tr><td style="width: 40%; font-weight: bold; background-color: #fff5f8;">Profile Created For</td><td>${data.profileFor}</td></tr>
-            <tr><td style="font-weight: bold; background-color: #fff5f8;">Full Name</td><td>${data.fullName}</td></tr>
-            <tr><td style="font-weight: bold; background-color: #fff5f8;">Gender</td><td>${data.gender}</td></tr>
-            <tr><td style="font-weight: bold; background-color: #fff5f8;">Age</td><td>${data.age} Years</td></tr>
-            <tr><td style="font-weight: bold; background-color: #fff5f8;">Religion / Caste</td><td>${data.caste}</td></tr>
-            <tr><td style="font-weight: bold; background-color: #fff5f8;">Current City</td><td>${data.city}</td></tr>
-            <tr><td style="font-weight: bold; background-color: #fff5f8;">Education</td><td>${data.education}</td></tr>
-            <tr><td style="font-weight: bold; background-color: #fff5f8;">Profession</td><td>${data.profession}</td></tr>
-            <tr><td style="font-weight: bold; background-color: #fff5f8;">Contact / WhatsApp</td><td>${data.phone}</td></tr>
-            <tr><td style="font-weight: bold; background-color: #fff5f8;">Email Address</td><td>${data.email}</td></tr>
-            <tr><td style="font-weight: bold; background-color: #fff5f8;">Partner Preferences</td><td>${data.preferences}</td></tr>
+        <head><meta charset='utf-8'><title>MarryPanda Bio-Data</title></head>
+        <body style="font-family: Arial, sans-serif; color: #333; line-height: 1.5;">
+          <h2 style="color: #d9386a; text-align: center; margin-bottom: 4px;">MARRYPANDA.COM - MATRIMONIAL BIO-DATA FORM</h2>
+          <p style="text-align: center; font-weight: bold; margin-top: 0;">"Better Matches, Happier Tomorrows" / "बेहतर रिश्ते, खुशहाल कल"</p>
+          ${photoHtml}
+          
+          <h3 style="background:#d9386a; color:#fff; padding:6px 10px;">PERSONAL INFO / व्यक्तिगत जानकारी</h3>
+          <table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse; border-color:#ddd;">
+            <tr><td style="width:45%; font-weight:bold; background:#fff5f8;">Full Name / पूरा नाम</td><td>${data.fullName}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Date & Time of Birth / जन्म तिथि और समय</td><td>${data.dobTime}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Height / लंबाई (कद)</td><td>${data.height}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Mother Tongue / मातृभाषा</td><td>${data.motherTongue}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Caste & Gotra / जाति और गोत्र</td><td>${data.casteGotra}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Marital Status / वैवाहिक स्थिति</td><td>${data.maritalStatus}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Complexion / रंग-रूप</td><td>${data.complexion}</td></tr>
           </table>
-          <p style="margin-top: 20px; font-size: 12px; color: #555; text-align: center;">
-            Share via WhatsApp: 9076108089 | Email: info@marrypanda.com | Website: https://marrypanda.com
+
+          <h3 style="background:#d9386a; color:#fff; padding:6px 10px;">CAREER DETAILS / करियर विवरण</h3>
+          <table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse; border-color:#ddd;">
+            <tr><td style="width:45%; font-weight:bold; background:#fff5f8;">Highest Education / उच्चतम शिक्षा</td><td>${data.education}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Job Title / पद</td><td>${data.jobTitle}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Company Name / कंपनी का नाम</td><td>${data.companyName}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Annual Income / वार्षिक आय</td><td>${data.annualIncome}</td></tr>
+          </table>
+
+          <h3 style="background:#d9386a; color:#fff; padding:6px 10px;">FAMILY BACKGROUND / पारिवारिक पृष्ठभूमि</h3>
+          <table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse; border-color:#ddd;">
+            <tr><td style="width:45%; font-weight:bold; background:#fff5f8;">Father & Mother's Occupation / माता-पिता का व्यवसाय</td><td>${data.parentsOccupation}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Siblings Status / भाई-बहनों की स्थिति</td><td>${data.siblingsStatus}</td></tr>
+          </table>
+
+          <h3 style="background:#d9386a; color:#fff; padding:6px 10px;">PARTNER PREFERENCES / जीवनसाथी की पसंद</h3>
+          <table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse; border-color:#ddd;">
+            <tr><td style="width:45%; font-weight:bold; background:#fff5f8;">Age & Height Range / आयु और लंबाई की सीमा</td><td>${data.prefAgeHeight}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Caste Preferred / पसंदीदा जाति</td><td>${data.prefCaste}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Dietary Choices / खान-पान की पसंद</td><td>${data.dietary}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Education & Location Choice / शिक्षा और स्थान की पसंद</td><td>${data.prefEduLocation}</td></tr>
+          </table>
+
+          <h3 style="background:#d9386a; color:#fff; padding:6px 10px;">CONTACT & PHOTOS / संपर्क और तस्वीरें</h3>
+          <table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse; border-color:#ddd;">
+            <tr><td style="width:45%; font-weight:bold; background:#fff5f8;">Current Address / वर्तमान पता</td><td>${data.currentAddress}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Contact Person Name / संपर्क व्यक्ति का नाम</td><td>${data.contactPerson}</td></tr>
+            <tr><td style="font-weight:bold; background:#fff5f8;">Best Photos Attached / बेहतरीन तस्वीरें संलग्न हैं</td><td>${data.photosAttached}</td></tr>
+          </table>
+
+          <p style="margin-top:20px; font-size:12px; color:#555; text-align:center;">
+            WhatsApp: 9076108089 | Email: info@marrypanda.com | Website: https://marrypanda.com/
           </p>
         </body>
         </html>`;
 
       const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
-      triggerDownload(blob, `MarryPanda_${data.fullName.replace(/\s+/g, '_')}.doc`);
+      triggerDownload(blob, `MarryPanda_Biodata_${data.fullName.replace(/\s+/g, '_')}.doc`);
     }
 
-    // Download as Plain Text Document (.txt)
     function downloadTextDoc() {
       const data = getFormData();
       if (!data) return;
 
       const textContent = 
-`==================================================
-         MARRYPANDA REGISTRATION FORM
+`MARRYPANDA.COM - MATRIMONIAL BIO-DATA FORM / वैवाहिक बायो-डेटा फॉर्म
+"Better Matches, Happier Tomorrows" / "बेहतर रिश्ते, खुशहाल कल"
+
 ==================================================
+PERSONAL INFO / व्यक्तिगत जानकारी
+==================================================
+Full Name / पूरा नाम: ${data.fullName}
+Date & Time of Birth / जन्म तिथि और समय: ${data.dobTime}
+Height / लंबाई (कद): ${data.height}
+Mother Tongue / मातृभाषा: ${data.motherTongue}
+Caste & Gotra / जाति और गोत्र: ${data.casteGotra}
+Marital Status / वैवाहिक स्थिति: ${data.maritalStatus}
+Complexion / रंग-रूप: ${data.complexion}
 
-Profile Created For : ${data.profileFor}
-Full Name           : ${data.fullName}
-Gender              : ${data.gender}
-Age                 : ${data.age} Years
-Religion / Caste    : ${data.caste}
-Current City        : ${data.city}
-Education           : ${data.education}
-Profession          : ${data.profession}
-Contact / WhatsApp  : ${data.phone}
-Email Address       : ${data.email}
-Attached Photo File : ${uploadedPhotoName}
+==================================================
+CAREER DETAILS / करियर विवरण
+==================================================
+Highest Education / उच्चतम शिक्षा: ${data.education}
+Job Title / पद (जॉब टाइटल): ${data.jobTitle}
+Company Name / कंपनी का नाम: ${data.companyName}
+Annual Income / वार्षिक आय: ${data.annualIncome}
 
-Partner Preferences:
-${data.preferences}
+==================================================
+FAMILY BACKGROUND / पारिवारिक पृष्ठभूमि
+==================================================
+Father & Mother's Occupation / माता-पिता का व्यवसाय: ${data.parentsOccupation}
+Siblings Status / भाई-बहनों की स्थिति: ${data.siblingsStatus}
 
---------------------------------------------------
-Share this form & your clear photo with us via:
-WhatsApp : 9076108089
-Email    : info@marrypanda.com
-Website  : https://marrypanda.com
-==================================================`;
+==================================================
+PARTNER PREFERENCES / जीवनसाथी की पसंद
+==================================================
+Age & Height Range / आयु और लंबाई की सीमा: ${data.prefAgeHeight}
+Caste Preferred / पसंदीदा जाति: ${data.prefCaste}
+Dietary Choices / खान-पान की पसंद: ${data.dietary}
+Education & Location Choice / शिक्षा और स्थान की पसंद: ${data.prefEduLocation}
+
+==================================================
+CONTACT & PHOTOS / संपर्क और तस्वीरें
+==================================================
+Current Address / वर्तमान पता: ${data.currentAddress}
+Contact Person Name / संपर्क व्यक्ति का नाम: ${data.contactPerson}
+Best Photos Attached / बेहतरीन तस्वीरें संलग्न हैं: ${data.photosAttached}
+
+==================================================
+CONNECT WITH US / हमसे जुड़ें
+==================================================
+WhatsApp / व्हाट्सएप: 9076108089
+Email / ईमेल: info@marrypanda.com
+Website / वेबसाइट: https://marrypanda.com/
+YouTube:
+- https://www.youtube.com/watch?v=3Yr1LlQ9Zcw
+- https://www.youtube.com/watch?v=A_-bddyL9bs
+- https://www.youtube.com/watch?v=gz41jWxp-8c
+Instagram: https://www.instagram.com/marrypandaofficial?fqnt=MW5kdjZianoxMWoyaQ%3D%3D
+Facebook: https://www.facebook.com/profile.php?id=61593780397913`;
 
       const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
-      triggerDownload(blob, `MarryPanda_${data.fullName.replace(/\s+/g, '_')}.txt`);
+      triggerDownload(blob, `MarryPanda_Biodata_${data.fullName.replace(/\s+/g, '_')}.txt`);
     }
 
     function triggerDownload(blob, filename) {
@@ -366,26 +592,39 @@ Website  : https://marrypanda.com
       URL.revokeObjectURL(url);
     }
 
-    // Share text directly to WhatsApp
     function sendViaWhatsApp() {
       const data = getFormData();
       if (!data) return;
 
-      const message = `*MarryPanda Quick Registration*%0A` +
-        `• *Profile For:* ${data.profileFor}%0A` +
-        `• *Name:* ${data.fullName}%0A` +
-        `• *Gender:* ${data.gender}%0A` +
-        `• *Age:* ${data.age}%0A` +
-        `• *Caste:* ${data.caste}%0A` +
-        `• *City:* ${data.city}%0A` +
-        `• *Education:* ${data.education}%0A` +
-        `• *Profession:* ${data.profession}%0A` +
-        `• *Phone:* ${data.phone}%0A` +
-        `• *Email:* ${data.email}%0A` +
-        `• *Preferences:* ${data.preferences}%0A%0A` +
-        `_(Attaching my recent clear photo below)_`;
+      const msg = `*MARRYPANDA.COM - MATRIMONIAL BIO-DATA*%0A` +
+        `_"Better Matches, Happier Tomorrows"_%0A%0A` +
+        `*PERSONAL INFO*%0A` +
+        `• Full Name: ${data.fullName}%0A` +
+        `• DOB & Time: ${data.dobTime}%0A` +
+        `• Height: ${data.height}%0A` +
+        `• Mother Tongue: ${data.motherTongue}%0A` +
+        `• Caste & Gotra: ${data.casteGotra}%0A` +
+        `• Marital Status: ${data.maritalStatus}%0A` +
+        `• Complexion: ${data.complexion}%0A%0A` +
+        `*CAREER DETAILS*%0A` +
+        `• Education: ${data.education}%0A` +
+        `• Job Title: ${data.jobTitle}%0A` +
+        `• Company: ${data.companyName}%0A` +
+        `• Annual Income: ${data.annualIncome}%0A%0A` +
+        `*FAMILY BACKGROUND*%0A` +
+        `• Parents Occupation: ${data.parentsOccupation}%0A` +
+        `• Siblings: ${data.siblingsStatus}%0A%0A` +
+        `*PARTNER PREFERENCES*%0A` +
+        `• Age & Height Range: ${data.prefAgeHeight}%0A` +
+        `• Caste Preferred: ${data.prefCaste}%0A` +
+        `• Dietary Choice: ${data.dietary}%0A` +
+        `• Education & Location: ${data.prefEduLocation}%0A%0A` +
+        `*CONTACT & PHOTOS*%0A` +
+        `• Address: ${data.currentAddress}%0A` +
+        `• Contact Person: ${data.contactPerson}%0A` +
+        `• Photos Attached: ${data.photosAttached}`;
 
-      window.open(`https://wa.me{message}`, '_blank');
+      window.open(`https://wa.me{msg}`, '_blank');
     }
   </script>
 
