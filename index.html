@@ -3,30 +3,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MarryPanda Biodata Form</title>
+  <title>MarryPanda Biodata Form (Hindi & English)</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      max-width: 800px;
+      background-color: #f9f9f9;
+      color: #333;
+      max-width: 750px;
       margin: 20px auto;
-      padding: 0 15px;
-      line-height: 1.6;
+      padding: 15px;
     }
     .download-bar {
-      background: #f4f4f4;
-      padding: 12px 16px;
-      border-radius: 6px;
-      margin-bottom: 20px;
+      background: #e8f4fd;
       border-left: 4px solid #0066cc;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+      font-size: 14px;
     }
-    pre {
-      background: #fafafa;
-      border: 1px solid #ddd;
-      padding: 15px;
-      border-radius: 6px;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-      font-family: inherit;
+    .form-container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #b22222;
+      margin-bottom: 5px;
+    }
+    h2 {
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+      color: #444;
+      font-size: 18px;
+      margin-top: 25px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    .btn-group {
+      margin-top: 25px;
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .btn-download {
+      background-color: #0066cc;
+      color: white;
+    }
+    .btn-print {
+      background-color: #28a745;
+      color: white;
+    }
+    @media print {
+      .download-bar, .btn-group { display: none; }
+      body { background: white; margin: 0; }
+      .form-container { box-shadow: none; }
     }
   </style>
 </head>
@@ -34,44 +88,104 @@
 
   <div class="download-bar">
     Your download should start automatically. 
-    <a id="dl" href="marrypanda_biodata_form_hindi_english.txt" download="marrypanda_biodata_form_hindi_english.txt">Click here if it doesn't</a>.
+    <a id="dl" href="#" onclick="downloadFormHTML(); return false;">Click here if it doesn't</a>.
   </div>
 
-  <h2>Biodata Form</h2>
-  <div id="form-display">Loading form...</div>
+  <div class="form-container" id="biodata-content">
+    <h1>विवाह बायोडाटा / Marriage Biodata</h1>
+
+    <h2>1. व्यक्तिगत विवरण / Personal Details</h2>
+    <div class="form-group">
+      <label>पूरा नाम / Full Name:</label>
+      <input type="text" placeholder="Enter full name">
+    </div>
+    <div class="form-group">
+      <label>जन्म तिथि / Date of Birth:</label>
+      <input type="date">
+    </div>
+    <div class="form-group">
+      <label>जन्म समय और स्थान / Birth Time & Place:</label>
+      <input type="text" placeholder="e.g., 10:30 AM, Mumbai">
+    </div>
+    <div class="form-group">
+      <label>ऊंचाई / Height:</label>
+      <input type="text" placeholder="e.g., 5 ft 8 in">
+    </div>
+    <div class="form-group">
+      <label>गोत्र / Gotra:</label>
+      <input type="text">
+    </div>
+    <div class="form-group">
+      <label>मांगलिक / Manglik:</label>
+      <select>
+        <option value="No">नहीं / No</option>
+        <option value="Yes">हाँ / Yes</option>
+        <option value="Partial">आंशिक / Partial</option>
+      </select>
+    </div>
+
+    <h2>2. शिक्षा और व्यवसाय / Education & Occupation</h2>
+    <div class="form-group">
+      <label>शिक्षा / Highest Education:</label>
+      <input type="text" placeholder="e.g., B.Tech, MBA">
+    </div>
+    <div class="form-group">
+      <label>व्यवसाय / Occupation & Company:</label>
+      <input type="text" placeholder="e.g., Software Engineer at TCS">
+    </div>
+    <div class="form-group">
+      <label>वार्षिक आय / Annual Income:</label>
+      <input type="text" placeholder="e.g., 12 LPA">
+    </div>
+
+    <h2>3. पारिवारिक विवरण / Family Details</h2>
+    <div class="form-group">
+      <label>पिता का नाम और व्यवसाय / Father's Name & Occupation:</label>
+      <input type="text">
+    </div>
+    <div class="form-group">
+      <label>माता का नाम और व्यवसाय / Mother's Name & Occupation:</label>
+      <input type="text">
+    </div>
+    <div class="form-group">
+      <label>भाई-बहन / Siblings:</label>
+      <input type="text" placeholder="e.g., 1 Elder Brother (Married), 1 Younger Sister">
+    </div>
+
+    <h2>4. संपर्क विवरण / Contact Details</h2>
+    <div class="form-group">
+      <label>मोबाइल नंबर / Contact Number:</label>
+      <input type="tel" placeholder="+91">
+    </div>
+    <div class="form-group">
+      <label>पता / Residential Address:</label>
+      <textarea rows="3"></textarea>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" class="btn-download" onclick="downloadFormHTML()">Download HTML Form</button>
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
 
   <script>
-    const fileUrl = "marrypanda_biodata_form_hindi_english.txt";
-    const fileName = "marrypanda_biodata_form_hindi_english.txt";
+    function downloadFormHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "marrypanda_biodata_form.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
 
-    fetch(fileUrl)
-      .then(response => {
-        if (!response.ok) throw new Error("Network response was not ok");
-        return response.text();
-      })
-      .then(text => {
-        // 1. Display the content on the page
-        const display = document.getElementById('form-display');
-        
-        // If the .txt file contains HTML tags, render as HTML; otherwise show as formatted text
-        if (text.trim().startsWith('<')) {
-          display.innerHTML = text;
-        } else {
-          display.innerHTML = `<pre>${text}</pre>`;
-        }
-
-        // 2. Trigger the automatic download
-        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-        const blobUrl = window.URL.createObjectURL(blob);
-        const link = document.getElementById('dl');
-        link.href = blobUrl;
-        link.download = fileName;
-        link.click();
-      })
-      .catch(err => {
-        console.error("Error:", err);
-        document.getElementById('form-display').textContent = "Could not load the form file. Please check that marrypanda_biodata_form_hindi_english.txt is in the same folder.";
-      });
+    // Automatically download when the page loads
+    window.addEventListener("load", function() {
+      downloadFormHTML();
+    });
   </script>
 
 </body>
