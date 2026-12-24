@@ -6,38 +6,66 @@
   <title>MarryPanda Biodata Form (Hindi & English)</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f9f9f9;
-      color: #333;
-      max-width: 750px;
-      margin: 20px auto;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background-color: #fde8ef;
+      color: #1f1218;
+      max-width: 780px;
+      margin: 25px auto;
       padding: 15px;
     }
     .download-bar {
-      background: #e8f4fd;
-      border-left: 4px solid #0066cc;
+      background: #fff0f5;
+      border-left: 4px solid #b81d58;
+      color: #2b141e;
       padding: 12px 16px;
       margin-bottom: 20px;
-      border-radius: 4px;
+      border-radius: 6px;
+      font-family: Arial, sans-serif;
       font-size: 14px;
+      box-shadow: 0 2px 6px rgba(184, 29, 88, 0.1);
+    }
+    .download-bar a {
+      color: #9e1449;
+      font-weight: bold;
     }
     .form-container {
-      background: #fff;
-      padding: 25px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background: linear-gradient(180deg, #fff8fa 0%, #ffeef4 100%);
+      padding: 35px 40px;
+      border-radius: 14px;
+      border: 3px double #c2185b;
+      box-shadow: 0 8px 24px rgba(136, 14, 79, 0.15);
+    }
+    .header-ornament {
+      text-align: center;
+      color: #ad1457;
+      font-size: 18px;
+      letter-spacing: 3px;
+      margin-bottom: 5px;
+      font-weight: bold;
     }
     h1 {
       text-align: center;
-      color: #b22222;
-      margin-bottom: 5px;
+      color: #880e4f;
+      font-size: 28px;
+      margin: 5px 0 8px 0;
+      letter-spacing: 1px;
+    }
+    .subtitle-divider {
+      text-align: center;
+      color: #c2185b;
+      font-size: 16px;
+      margin-bottom: 25px;
     }
     h2 {
-      border-bottom: 2px solid #eee;
-      padding-bottom: 5px;
-      color: #444;
+      background-color: #f8bbd0;
+      color: #4a0726;
+      border-left: 5px solid #ad1457;
+      padding: 8px 14px;
+      border-radius: 0 6px 6px 0;
       font-size: 18px;
-      margin-top: 25px;
+      margin-top: 28px;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
     }
     .form-group {
       margin-bottom: 15px;
@@ -45,49 +73,92 @@
     label {
       display: block;
       font-weight: bold;
-      margin-bottom: 5px;
-      font-size: 14px;
+      color: #2b0918;
+      margin-bottom: 6px;
+      font-size: 15px;
     }
     input, select, textarea {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
+      padding: 10px 12px;
+      background-color: #ffffff;
+      color: #14070d;
+      border: 1px solid #e082a4;
+      border-radius: 6px;
       box-sizing: border-box;
+      font-family: Arial, sans-serif;
       font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #ad1457;
+      box-shadow: 0 0 6px rgba(173, 20, 87, 0.25);
     }
     .btn-group {
-      margin-top: 25px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px dashed #e082a4;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      justify-content: center;
     }
     button {
-      padding: 12px 20px;
+      padding: 12px 22px;
       border: none;
-      border-radius: 4px;
+      border-radius: 6px;
       cursor: pointer;
+      font-family: Arial, sans-serif;
       font-size: 15px;
       font-weight: bold;
-      color: white;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
     }
     .btn-word {
-      background-color: #2b579a;
+      background-color: #880e4f;
+    }
+    .btn-word:hover {
+      background-color: #6a093d;
     }
     .btn-pdf {
-      background-color: #d9534f;
+      background-color: #c2185b;
+    }
+    .btn-pdf:hover {
+      background-color: #9c1248;
     }
     .btn-html {
-      background-color: #555;
+      background-color: #4a152c;
     }
+    .btn-html:hover {
+      background-color: #330d1e;
+    }
+
     @media print {
       .download-bar, .btn-group { display: none !important; }
-      body { background: white; margin: 0; padding: 0; }
-      .form-container { box-shadow: none; padding: 0; }
+      body {
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .form-container {
+        box-shadow: none;
+        border: 3px double #c2185b;
+        background: #fff8fa !important;
+      }
+      h2 {
+        background-color: #f8bbd0 !important;
+        color: #4a0726 !important;
+      }
       input, select, textarea {
+        background: transparent;
         border: none;
-        border-bottom: 1px solid #ccc;
+        border-bottom: 1px solid #d46a92;
+        border-radius: 0;
         padding-left: 0;
+        color: #14070d;
+        font-weight: bold;
         appearance: none;
       }
     }
@@ -101,7 +172,9 @@
   </div>
 
   <div class="form-container" id="biodata-content">
+    <div class="header-ornament">॥ श्री गणेशाय नमः ॥</div>
     <h1>विवाह बायोडाटा / Marriage Biodata</h1>
+    <div class="subtitle-divider">✦ ✦ ✦</div>
 
     <h2>1. व्यक्तिगत विवरण / Personal Details</h2>
     <div class="form-group">
@@ -179,7 +252,7 @@
   </div>
 
   <script>
-    // 1. Save filled data as a Microsoft Word (.doc) file
+    // 1. Save filled data as a styled Microsoft Word (.doc) file
     function saveAsWord() {
       const container = document.getElementById('biodata-content').cloneNode(true);
       
@@ -187,14 +260,24 @@
       const btnGroup = container.querySelector('.btn-group');
       if (btnGroup) btnGroup.remove();
 
-      // Replace input boxes, dropdowns, and textareas with the user's typed text
+      // Style headings for Word compatibility
+      container.querySelectorAll('h2').forEach(h2 => {
+        h2.style.backgroundColor = "#f8bbd0";
+        h2.style.color = "#4a0726";
+        h2.style.padding = "6px 10px";
+        h2.style.borderLeft = "4px solid #ad1457";
+      });
+
+      // Replace input boxes, dropdowns, and textareas with dark formatted text
       const originalInputs = document.querySelectorAll('#biodata-content input, #biodata-content select, #biodata-content textarea');
       const clonedInputs = container.querySelectorAll('input, select, textarea');
 
       originalInputs.forEach((orig, index) => {
         const span = document.createElement('div');
         span.style.padding = "4px 0 10px 0";
-        span.style.borderBottom = "1px solid #ddd";
+        span.style.borderBottom = "1px solid #e082a4";
+        span.style.color = "#14070d";
+        span.style.fontWeight = "bold";
         span.innerText = orig.value || "—";
         clonedInputs[index].parentNode.replaceChild(span, clonedInputs[index]);
       });
@@ -202,7 +285,9 @@
       const wordHTML = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org'>
         <head><meta charset='utf-8'><title>Biodata</title></head>
-        <body style="font-family: Arial, sans-serif;">${container.innerHTML}</body>
+        <body style="font-family: Georgia, serif; background-color: #fff8fa; color: #1f1218; padding: 20px; border: 2px solid #c2185b;">
+          ${container.innerHTML}
+        </body>
         </html>
       `;
 
@@ -228,20 +313,3 @@
       const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "marrypanda_biodata_form.html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    // Automatically download the blank HTML form when the page loads
-    window.addEventListener("load", function() {
-      downloadFormHTML();
-    });
-  </script>
-
-</body>
-</html>
