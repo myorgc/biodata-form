@@ -3,309 +3,317 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MarryPanda Biodata Form (Hindi & English)</title>
+  <title>Marriage Biodata - MarryPanda.com</title>
   <script src="https://cloudflare.com"></script>
   <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
     body {
-      font-family: 'Georgia', 'Times New Roman', serif;
-      background-color: #fde8ef;
-      color: #1f1218;
-      max-width: 780px;
-      margin: 25px auto;
-      padding: 15px;
+      background-color: #f9e6ec;
+      margin: 0;
+      padding: 20px;
+      color: #333;
     }
-    .download-bar {
-      background: #fff0f5;
-      border-left: 4px solid #b81d58;
-      color: #2b141e;
-      padding: 12px 16px;
-      margin-bottom: 20px;
-      border-radius: 6px;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      box-shadow: 0 2px 6px rgba(184, 29, 88, 0.1);
-    }
-    .download-bar a {
-      color: #9e1449;
-      font-weight: bold;
-    }
-    .form-container {
-      background: linear-gradient(180deg, #fff8fa 0%, #ffeef4 100%);
-      padding: 35px 40px;
-      border-radius: 14px;
-      border: 3px double #c2185b;
-      box-shadow: 0 8px 24px rgba(136, 14, 79, 0.15);
-    }
-    .logo-wrapper {
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .logo-wrapper img {
-      max-width: 170px;
-      height: auto;
+    .biodata-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid #9c1c44;
       border-radius: 12px;
-      border: 2px solid #f48fb1;
-      box-shadow: 0 4px 12px rgba(173, 20, 87, 0.15);
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(156, 28, 68, 0.1);
     }
-    .header-ornament {
+    .header {
       text-align: center;
-      color: #ad1457;
-      font-size: 18px;
-      letter-spacing: 3px;
-      margin-bottom: 5px;
+      margin-bottom: 20px;
+    }
+    .logo-box {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid #d48c9e;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .logo-box img {
+      max-height: 75px;
+      width: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .invocation {
+      color: #9c1c44;
       font-weight: bold;
-    }
-    h1 {
-      text-align: center;
-      color: #880e4f;
-      font-size: 28px;
-      margin: 5px 0 8px 0;
-      letter-spacing: 1px;
-    }
-    .subtitle-divider {
-      text-align: center;
-      color: #c2185b;
       font-size: 16px;
-      margin-bottom: 25px;
+      margin: 6px 0;
     }
-    h2 {
-      background-color: #f8bbd0;
-      color: #4a0726;
-      border-left: 5px solid #ad1457;
+    .main-title {
+      color: #8b0029;
+      font-size: 26px;
+      margin: 5px 0;
+      font-weight: 700;
+    }
+    .divider {
+      color: #9c1c44;
+      font-size: 16px;
+      letter-spacing: 6px;
+    }
+    .section-heading {
+      background-color: #f4c2d1;
+      border-left: 5px solid #8b0029;
       padding: 8px 14px;
-      border-radius: 0 6px 6px 0;
-      font-size: 18px;
-      margin-top: 28px;
-      margin-bottom: 16px;
-      letter-spacing: 0.5px;
+      font-size: 17px;
+      font-weight: bold;
+      color: #2b0913;
+      border-radius: 4px;
+      margin: 22px 0 14px 0;
     }
     .form-group {
-      margin-bottom: 15px;
+      margin-bottom: 14px;
     }
-    label {
+    .form-group label {
       display: block;
-      font-weight: bold;
-      color: #2b0918;
-      margin-bottom: 6px;
-      font-size: 15px;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      background-color: #ffffff;
-      color: #14070d;
-      border: 1px solid #e082a4;
-      border-radius: 6px;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #222;
       font-size: 14px;
     }
-    input:focus, select:focus, textarea:focus {
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      background-color: #fff;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
       outline: none;
-      border-color: #ad1457;
-      box-shadow: 0 0 6px rgba(173, 20, 87, 0.25);
+      border-color: #9c1c44;
     }
-    .btn-group {
-      margin-top: 30px;
-      padding-top: 20px;
-      border-top: 1px dashed #e082a4;
+    .action-bar {
+      max-width: 800px;
+      margin: 20px auto;
+      text-align: center;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
       justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    button {
+    .btn {
       padding: 12px 22px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #fff;
       border: none;
       border-radius: 6px;
       cursor: pointer;
-      font-family: Arial, sans-serif;
-      font-size: 15px;
-      font-weight: bold;
-      color: #ffffff;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+      transition: opacity 0.2s;
     }
-    .btn-word {
-      background-color: #880e4f;
+    .btn:hover {
+      opacity: 0.9;
     }
-    .btn-word:hover {
-      background-color: #6a093d;
-    }
-    .btn-pdf {
-      background-color: #c2185b;
-    }
-    .btn-pdf:hover {
-      background-color: #9c1248;
-    }
-    .btn-html {
-      background-color: #4a152c;
-    }
-    .btn-html:hover {
-      background-color: #330d1e;
-    }
+    .btn-pdf { background-color: #9c1c44; }
+    .btn-word { background-color: #1d5bbf; }
+    .btn-html { background-color: #217346; }
   </style>
 </head>
 <body>
 
-  <div class="download-bar">
-    Your form download should start automatically. 
-    <a id="dl" href="#" onclick="downloadFormHTML(); return false;">Click here to download blank form</a>.
-  </div>
-
-  <div class="form-container" id="biodata-content">
-    <div class="logo-wrapper">
-      <img src="marrypanda_logo.png" alt="MarryPanda.com Logo" id="brand-logo">
+  <!-- Printable / Exportable Biodata Area -->
+  <div id="biodata-content" class="biodata-container">
+    <div class="header">
+      <div class="logo-box">
+        <img id="brand-logo" src="1234.png" alt="MarryPanda.com Logo">
+      </div>
+      <div class="invocation">॥ श्री गणेशाय नमः ॥</div>
+      <div class="main-title">विवाह बायोडाटा / Marriage Biodata</div>
+      <div class="divider">✦ ✦ ✦</div>
     </div>
-    <div class="header-ornament">॥ श्री गणेशाय नमः ॥</div>
-    <h1>विवाह बायोडाटा / Marriage Biodata</h1>
-    <div class="subtitle-divider">✦ ✦ ✦</div>
 
-    <h2>1. व्यक्तिगत विवरण / Personal Details</h2>
+    <!-- 1. Personal Details -->
+    <div class="section-heading">1. व्यक्तिगत विवरण / Personal Details</div>
+    
     <div class="form-group">
       <label>पूरा नाम / Full Name:</label>
-      <input type="text" id="fullName" placeholder="Enter full name">
+      <input type="text" placeholder="Enter full name">
     </div>
     <div class="form-group">
       <label>जन्म तिथि / Date of Birth:</label>
-      <input type="date" id="dob">
+      <input type="date">
     </div>
     <div class="form-group">
-      <label>जन्म समय और स्थान / Birth Time & Place:</label>
-      <input type="text" id="birthPlace" placeholder="e.g., 10:30 AM, Mumbai">
+      <label>जन्म समय / Time of Birth:</label>
+      <input type="text" placeholder="e.g., 10:30 AM">
+    </div>
+    <div class="form-group">
+      <label>जन्म स्थान / Place of Birth:</label>
+      <input type="text" placeholder="Enter birth city/state">
     </div>
     <div class="form-group">
       <label>ऊंचाई / Height:</label>
-      <input type="text" id="height" placeholder="e.g., 5 ft 8 in">
+      <input type="text" placeholder="e.g., 5 ft 7 in">
     </div>
     <div class="form-group">
-      <label>गोत्र / Gotra:</label>
-      <input type="text" id="gotra">
+      <label>गोत्र / Gotra / Caste:</label>
+      <input type="text" placeholder="Enter Gotra / Caste">
     </div>
     <div class="form-group">
       <label>मांगलिक / Manglik:</label>
-      <select id="manglik">
-        <option value="नहीं / No">नहीं / No</option>
-        <option value="हाँ / Yes">हाँ / Yes</option>
-        <option value="आंशिक / Partial">आंशिक / Partial</option>
+      <select>
+        <option value="No / नहीं">No / नहीं</option>
+        <option value="Yes / हाँ">Yes / हाँ</option>
+        <option value="Anshik / आंशिक">Anshik / आंशिक</option>
       </select>
     </div>
 
-    <h2>2. शिक्षा और व्यवसाय / Education & Occupation</h2>
+    <!-- 2. Education & Profession -->
+    <div class="section-heading">2. शिक्षा एवं व्यवसाय / Education &amp; Profession</div>
+    
     <div class="form-group">
-      <label>शिक्षा / Highest Education:</label>
-      <input type="text" id="education" placeholder="e.g., B.Tech, MBA">
+      <label>शिक्षा / Education:</label>
+      <input type="text" placeholder="Enter highest qualification">
     </div>
     <div class="form-group">
-      <label>व्यवसाय / Occupation & Company:</label>
-      <input type="text" id="occupation" placeholder="e.g., Software Engineer at TCS">
+      <label>व्यवसाय / Occupation &amp; Company:</label>
+      <input type="text" placeholder="Enter job title and company">
     </div>
     <div class="form-group">
       <label>वार्षिक आय / Annual Income:</label>
-      <input type="text" id="income" placeholder="e.g., 12 LPA">
+      <input type="text" placeholder="Enter annual income">
     </div>
 
-    <h2>3. पारिवारिक विवरण / Family Details</h2>
+    <!-- 3. Family Details -->
+    <div class="section-heading">3. पारिवारिक विवरण / Family Details</div>
+    
     <div class="form-group">
-      <label>पिता का नाम और व्यवसाय / Father's Name & Occupation:</label>
-      <input type="text" id="father">
+      <label>पिता का नाम एवं व्यवसाय / Father's Name &amp; Occupation:</label>
+      <input type="text" placeholder="Enter father's details">
     </div>
     <div class="form-group">
-      <label>माता का नाम और व्यवसाय / Mother's Name & Occupation:</label>
-      <input type="text" id="mother">
+      <label>माता का नाम एवं व्यवसाय / Mother's Name &amp; Occupation:</label>
+      <input type="text" placeholder="Enter mother's details">
     </div>
     <div class="form-group">
       <label>भाई-बहन / Siblings:</label>
-      <input type="text" id="siblings" placeholder="e.g., 1 Elder Brother (Married), 1 Younger Sister">
+      <textarea rows="2" placeholder="Enter details of brothers and sisters"></textarea>
     </div>
 
-    <h2>4. संपर्क विवरण / Contact Details</h2>
+    <!-- 4. Contact Details -->
+    <div class="section-heading">4. संपर्क विवरण / Contact Details</div>
+    
     <div class="form-group">
-      <label>मोबाइल नंबर / Contact Number:</label>
-      <input type="tel" id="phone" placeholder="+91">
+      <label>संपर्क नंबर / Contact Number:</label>
+      <input type="tel" placeholder="Enter mobile number">
     </div>
     <div class="form-group">
-      <label>पता / Residential Address:</label>
-      <textarea id="address" rows="3"></textarea>
-    </div>
-
-    <div class="btn-group" id="action-buttons">
-      <button type="button" class="btn-word" onclick="saveAsWord()">Save as Word (.doc)</button>
-      <button type="button" class="btn-pdf" onclick="saveAsPDF()">Save as PDF</button>
-      <button type="button" class="btn-html" onclick="downloadFormHTML()">Download HTML Form</button>
+      <label>निवास पता / Residential Address:</label>
+      <textarea rows="2" placeholder="Enter full address"></textarea>
     </div>
   </div>
 
+  <!-- Export Buttons -->
+  <div class="action-bar">
+    <button type="button" class="btn btn-pdf" onclick="saveAsPDF()">Save as PDF</button>
+    <button type="button" class="btn btn-word" onclick="saveAsWord()">Save as Word (.doc)</button>
+    <button type="button" class="btn btn-html" onclick="saveAsHTML()">Save as HTML</button>
+  </div>
+
   <script>
-    function createCleanExportElement() {
-      const container = document.getElementById('biodata-content').cloneNode(true);
-      const btnGroup = container.querySelector('#action-buttons');
-      if (btnGroup) btnGroup.remove();
-
-      const originalInputs = document.querySelectorAll('#biodata-content input, #biodata-content select, #biodata-content textarea');
-      const clonedInputs = container.querySelectorAll('input, select, textarea');
-
-      originalInputs.forEach((orig, index) => {
-        const span = document.createElement('div');
-        span.style.padding = "4px 0 8px 0";
-        span.style.borderBottom = "1px solid #e082a4";
-        span.style.color = "#14070d";
-        span.style.fontWeight = "bold";
-        span.style.fontFamily = "Arial, sans-serif";
-        span.innerText = orig.value || "—";
-        clonedInputs[index].parentNode.replaceChild(span, clonedInputs[index]);
-      });
-
-      return container;
+    // Convert image to Base64 so it embeds cleanly inside PDF, Word, and HTML exports
+    function getBase64Logo(imgElement) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = imgElement.naturalWidth;
+        canvas.height = imgElement.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(imgElement, 0, 0);
+        return canvas.toDataURL('image/png');
+      } catch (e) {
+        return imgElement.src;
+      }
     }
 
+    // Prepare a clean static copy of the filled form for exporting
+    function buildCleanClone() {
+      const original = document.getElementById('biodata-content');
+      const clone = original.cloneNode(true);
+
+      // Embed Base64 logo so downloaded files always show the image offline
+      const origLogo = document.getElementById('brand-logo');
+      const cloneLogo = clone.querySelector('#brand-logo');
+      if (origLogo && cloneLogo && origLogo.complete && origLogo.naturalWidth > 0) {
+        cloneLogo.src = getBase64Logo(origLogo);
+      }
+
+      // Replace form inputs with clean text values
+      const origInputs = original.querySelectorAll('input, textarea, select');
+      const cloneInputs = clone.querySelectorAll('input, textarea, select');
+
+      origInputs.forEach((field, index) => {
+        const valueText = document.createElement('div');
+        valueText.style.padding = '6px 10px';
+        valueText.style.borderBottom = '1px solid #d48c9e';
+        valueText.style.fontWeight = '600';
+        valueText.style.color = '#111';
+        valueText.style.minHeight = '28px';
+        valueText.textContent = field.value || '—';
+        cloneInputs[index].parentNode.replaceChild(valueText, cloneInputs[index]);
+      });
+
+      return clone;
+    }
+
+    // 1. Direct PDF Download (No Print Popup)
     function saveAsPDF() {
-      if (typeof html2pdf === 'undefined') {
-        alert("PDF library is still loading. Please check your internet connection and try again.");
-        return;
-      }
-
-      const exportElement = createCleanExportElement();
-      const wrapper = document.createElement('div');
-      wrapper.style.position = 'fixed';
-      wrapper.style.left = '-9999px';
-      wrapper.style.top = '0';
-      wrapper.style.width = '750px';
-      wrapper.appendChild(exportElement);
-      document.body.appendChild(wrapper);
-
-      const nameVal = document.getElementById('fullName').value.trim() || 'Marriage_Biodata';
-      const fileName = nameVal.replace(/\s+/g, '_') + '.pdf';
-
-      const options = {
-        margin: 10,
-        filename: fileName,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#fff8fa' },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      const cleanElement = buildCleanClone();
+      const opt = {
+        margin:       10,
+        filename:     'MarryPanda_Biodata.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
-
-      html2pdf().set(options).from(exportElement).save().then(() => {
-        document.body.removeChild(wrapper);
-      });
+      html2pdf().set(opt).from(cleanElement).save();
     }
 
+    // 2. Save as Word (.doc)
     function saveAsWord() {
-      const container = createCleanExportElement();
+      const cleanElement = buildCleanClone();
+      const styles = document.querySelector('style').innerHTML;
+      const htmlContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://w3.org'>
+        <head><meta charset='utf-8'><style>${styles}</style></head>
+        <body>${cleanElement.outerHTML}</body>
+        </html>`;
 
-      // Convert relative logo path to full URL so Word displays the image
-      const logoImg = container.querySelector('#brand-logo');
-      if (logoImg) {
-        logoImg.src = new URL('marrypanda_logo.png', window.location.href).href;
-        logoImg.width = 140;
-      }
+      const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+      triggerDownload(blob, 'MarryPanda_Biodata.doc');
+    }
 
-      container.querySelectorAll('h2').forEach(h2 => {
-        h2.style.backgroundColor = "#f8bbd0";
-        h2.style.color = "#4a0726";
-        h2.style.padding = "6px 10px";
-        h2.style.borderLeft = "4px solid #ad1457";
-      });
+    // 3. Save as HTML
+    function saveAsHTML() {
+      const cleanElement = buildCleanClone();
+      const styles = document.querySelector('style').innerHTML;
+      const fullHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MarryPanda Marriage Biodata</title>
+  <style>${styles}</style>
+</head>
+<body>
+  ${cleanElement.outerHTML}
+</body>
+</html>`;
 
-      const wordHTML = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org'>
-        <head><meta charset='utf-8'><title>Biodata</title></head>
+      const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+      triggerDownload(blob, 'MarryPanda_Biodata.html');
+    }
+
+    function triggerDownload(blob, filename) {
