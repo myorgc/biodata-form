@@ -642,6 +642,13 @@ Facebook: https://www.facebook.com/profile.php?id=61593780397913`;
   const waLink = "https://wa.me" + targetNumber + "?text=" + encodedText;
   window.open(waLink, "_blank");
 }
+  function handleSubmit() {
+  const fields = collectValues();
+  if (!fields) return;
+  saveWordFile(fields);
+  const text = encodeURIComponent(buildSummary(fields));
+  window.open("https://whatsapp.com" + text, "_blank");
+}
   </script>
 
 </body>
