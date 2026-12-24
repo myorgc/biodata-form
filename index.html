@@ -592,40 +592,50 @@ Facebook: https://www.facebook.com/profile.php?id=61593780397913`;
       URL.revokeObjectURL(url);
     }
 
-    function sendViaWhatsApp() {
-      const data = getFormData();
-      if (!data) return;
+   function sendViaWhatsApp() {
+  const data = getFormData();
+  if (!data) return;
 
-      const msg = `*MARRYPANDA.COM - MATRIMONIAL BIO-DATA*%0A` +
-        `_"Better Matches, Happier Tomorrows"_%0A%0A` +
-        `*PERSONAL INFO*%0A` +
-        `• Full Name: ${data.fullName}%0A` +
-        `• DOB & Time: ${data.dobTime}%0A` +
-        `• Height: ${data.height}%0A` +
-        `• Mother Tongue: ${data.motherTongue}%0A` +
-        `• Caste & Gotra: ${data.casteGotra}%0A` +
-        `• Marital Status: ${data.maritalStatus}%0A` +
-        `• Complexion: ${data.complexion}%0A%0A` +
-        `*CAREER DETAILS*%0A` +
-        `• Education: ${data.education}%0A` +
-        `• Job Title: ${data.jobTitle}%0A` +
-        `• Company: ${data.companyName}%0A` +
-        `• Annual Income: ${data.annualIncome}%0A%0A` +
-        `*FAMILY BACKGROUND*%0A` +
-        `• Parents Occupation: ${data.parentsOccupation}%0A` +
-        `• Siblings: ${data.siblingsStatus}%0A%0A` +
-        `*PARTNER PREFERENCES*%0A` +
-        `• Age & Height Range: ${data.prefAgeHeight}%0A` +
-        `• Caste Preferred: ${data.prefCaste}%0A` +
-        `• Dietary Choice: ${data.dietary}%0A` +
-        `• Education & Location: ${data.prefEduLocation}%0A%0A` +
-        `*CONTACT & PHOTOS*%0A` +
-        `• Address: ${data.currentAddress}%0A` +
-        `• Contact Person: ${data.contactPerson}%0A` +
-        `• Photos Attached: ${data.photosAttached}`;
+  const msg = [
+    "*MARRYPANDA.COM - MATRIMONIAL BIO-DATA*",
+    "\"Better Matches, Happier Tomorrows\"",
+    "",
+    "*PERSONAL INFO*",
+    "• Full Name: " + data.fullName,
+    "• DOB & Time: " + data.dobTime,
+    "• Height: " + data.height,
+    "• Mother Tongue: " + data.motherTongue,
+    "• Caste & Gotra: " + data.casteGotra,
+    "• Marital Status: " + data.maritalStatus,
+    "• Complexion: " + data.complexion,
+    "",
+    "*CAREER DETAILS*",
+    "• Education: " + data.education,
+    "• Job Title: " + data.jobTitle,
+    "• Company: " + data.companyName,
+    "• Annual Income: " + data.annualIncome,
+    "",
+    "*FAMILY BACKGROUND*",
+    "• Parents Occupation: " + data.parentsOccupation,
+    "• Siblings: " + data.siblingsStatus,
+    "",
+    "*PARTNER PREFERENCES*",
+    "• Age & Height Range: " + data.prefAgeHeight,
+    "• Caste Preferred: " + data.prefCaste,
+    "• Dietary Choice: " + data.dietary,
+    "• Education & Location: " + data.prefEduLocation,
+    "",
+    "*CONTACT & PHOTOS*",
+    "• Address: " + data.currentAddress,
+    "• Contact Person: " + data.contactPerson,
+    "• Photos Attached: " + data.photosAttached
+  ].join("\n");
 
-      window.open(`https://wa.me{msg}`, '_blank');
-    }
+  const phone = "919076108089";
+  const url = `https://whatsapp.com{phone}&text=${encodeURIComponent(msg)}`;
+  
+  window.open(url, "_blank");
+}
   </script>
 
 </body>
