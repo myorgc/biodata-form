@@ -1,17 +1,23 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8">
   <title>Downloading Form...</title>
 </head>
 <body>
-  <p>Your download should start automatically. <a id="dl" href="https://githubusercontent.com" download="marrypanda_biodata_form_hindi_english.txt">Click here if it doesn't</a>.</p>
+  <p>Your download should start automatically. 
+    <a id="dl" href="marrypanda_biodata_form_hindi_english.txt" download="marrypanda_biodata_form_hindi_english.txt">Click here if it doesn't</a>.
+  </p>
 
   <script>
-    const fileUrl = "https://githubusercontent.com";
+    const fileUrl = "marrypanda_biodata_form_hindi_english.txt";
     const fileName = "marrypanda_biodata_form_hindi_english.txt";
 
     fetch(fileUrl)
-      .then(response => response.blob())
+      .then(response => {
+        if (!response.ok) throw new Error("Network response was not ok");
+        return response.blob();
+      })
       .then(blob => {
         const blobUrl = window.URL.createObjectURL(blob);
         const link = document.getElementById('dl');
@@ -20,18 +26,6 @@
         link.click();
       })
       .catch(err => console.error("Download failed:", err));
-  </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Downloading Form...</title>
-</head>
-<body>
-  <p>Your download should start automatically. <a id="dl" href="https://githubusercontent.com" download="marrypanda_biodata_form_hindi_english.txt">Click here if it doesn't</a>.</p>
-  <script>
-    document.getElementById('dl').click();
   </script>
 </body>
 </html>
