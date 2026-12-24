@@ -23,3 +23,15 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Downloading Form...</title>
+</head>
+<body>
+  <p>Your download should start automatically. <a id="dl" href="https://githubusercontent.com" download="marrypanda_biodata_form_hindi_english.txt">Click here if it doesn't</a>.</p>
+  <script>
+    document.getElementById('dl').click();
+  </script>
+</body>
+</html>
