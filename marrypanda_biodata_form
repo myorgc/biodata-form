@@ -5,8 +5,21 @@
 </head>
 <body>
   <p>Your download should start automatically. <a id="dl" href="https://githubusercontent.com" download="marrypanda_biodata_form_hindi_english.txt">Click here if it doesn't</a>.</p>
+
   <script>
-    document.getElementById('dl').click();
+    const fileUrl = "https://githubusercontent.com";
+    const fileName = "marrypanda_biodata_form_hindi_english.txt";
+
+    fetch(fileUrl)
+      .then(response => response.blob())
+      .then(blob => {
+        const blobUrl = window.URL.createObjectURL(blob);
+        const link = document.getElementById('dl');
+        link.href = blobUrl;
+        link.download = fileName;
+        link.click();
+      })
+      .catch(err => console.error("Download failed:", err));
   </script>
 </body>
 </html>
