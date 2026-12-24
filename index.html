@@ -2,16 +2,77 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Downloading MarryPanda Bio-Data Form...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarryPanda Biodata Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 15px;
+      line-height: 1.6;
+    }
+    .download-bar {
+      background: #f4f4f4;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      border-left: 4px solid #0066cc;
+    }
+    pre {
+      background: #fafafa;
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: inherit;
+    }
+  </style>
 </head>
 <body>
-  <p>Your download should start automatically. 
-    <a id="dl" href="marrypanda_biodata_form" download="marrypanda_biodata_form.html">Click here if it doesn't</a>.
-  </p>
+
+  <div class="download-bar">
+    Your download should start automatically. 
+    <a id="dl" href="marrypanda_biodata_form_hindi_english.txt" download="marrypanda_biodata_form_hindi_english.txt">Click here if it doesn't</a>.
+  </div>
+
+  <h2>Biodata Form</h2>
+  <div id="form-display">Loading form...</div>
+
   <script>
-    window.onload = function() {
-      document.getElementById('dl').click();
-    };
+    const fileUrl = "marrypanda_biodata_form_hindi_english.txt";
+    const fileName = "marrypanda_biodata_form_hindi_english.txt";
+
+    fetch(fileUrl)
+      .then(response => {
+        if (!response.ok) throw new Error("Network response was not ok");
+        return response.text();
+      })
+      .then(text => {
+        // 1. Display the content on the page
+        const display = document.getElementById('form-display');
+        
+        // If the .txt file contains HTML tags, render as HTML; otherwise show as formatted text
+        if (text.trim().startsWith('<')) {
+          display.innerHTML = text;
+        } else {
+          display.innerHTML = `<pre>${text}</pre>`;
+        }
+
+        // 2. Trigger the automatic download
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const blobUrl = window.URL.createObjectURL(blob);
+        const link = document.getElementById('dl');
+        link.href = blobUrl;
+        link.download = fileName;
+        link.click();
+      })
+      .catch(err => {
+        console.error("Error:", err);
+        document.getElementById('form-display').textContent = "Could not load the form file. Please check that marrypanda_biodata_form_hindi_english.txt is in the same folder.";
+      });
   </script>
+
 </body>
 </html>
