@@ -6,10 +6,12 @@
 </head>
 <body>
   <p>Your download should start automatically. 
-    <a id="dl" href="marrypanda_biodata_form.html" download="marrypanda_biodata_form.html">Click here if it doesn't</a>.
+    <a id="dl" href="marrypanda_biodata_form" download="marrypanda_biodata_form.html">Click here if it doesn't</a>.
   </p>
   <script>
-    document.getElementById('dl').click();
+    window.onload = function() {
+      document.getElementById('dl').click();
+    };
   </script>
 </body>
 </html>
