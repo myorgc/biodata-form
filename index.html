@@ -598,50 +598,7 @@ Facebook: https://www.facebook.com/profile.php?id=61593780397913`;
       URL.revokeObjectURL(url);
     }
 
-   function sendViaWhatsApp() {
-  const data = getFormData();
-  if (!data) return;
-
-  const msg = [
-    "*MARRYPANDA.COM - MATRIMONIAL BIO-DATA*",
-    "\"Better Matches, Happier Tomorrows\"",
-    "",
-    "*PERSONAL INFO*",
-    "• Full Name: " + data.fullName,
-    "• DOB & Time: " + data.dobTime,
-    "• Height: " + data.height,
-    "• Mother Tongue: " + data.motherTongue,
-    "• Caste & Gotra: " + data.casteGotra,
-    "• Marital Status: " + data.maritalStatus,
-    "• Complexion: " + data.complexion,
-    "",
-    "*CAREER DETAILS*",
-    "• Education: " + data.education,
-    "• Job Title: " + data.jobTitle,
-    "• Company: " + data.companyName,
-    "• Annual Income: " + data.annualIncome,
-    "",
-    "*FAMILY BACKGROUND*",
-    "• Parents Occupation: " + data.parentsOccupation,
-    "• Siblings: " + data.siblingsStatus,
-    "",
-    "*PARTNER PREFERENCES*",
-    "• Age & Height Range: " + data.prefAgeHeight,
-    "• Caste Preferred: " + data.prefCaste,
-    "• Dietary Choice: " + data.dietary,
-    "• Education & Location: " + data.prefEduLocation,
-    "",
-    "*CONTACT & PHOTOS*",
-    "• Address: " + data.currentAddress,
-    "• Contact Person: " + data.contactPerson,
-    "• Photos Attached: " + data.photosAttached
-  ].join("\n");
-
-  const phone = "919076108089";
-  const url = `https://whatsapp.com{phone}&text=${encodeURIComponent(msg)}`;
   
-  window.open(url, "_blank");
-}
   function shareWhatsApp(formSummary) {
   const targetNumber = "919076108089";
   const encodedText = encodeURIComponent(formSummary);
