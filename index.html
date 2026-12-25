@@ -436,45 +436,8 @@
       photosAttached: getRadio("photosAttached")
     };
   }
-
-  function formatSummary(data, boldHeaders) {
-    const b = boldHeaders ? "*" : "";
-    return [
-      b + "MARRYPANDA.COM - MATRIMONIAL BIO-DATA" + b,
-      '"Better Matches, Happier Tomorrows"',
-      "",
-      b + "PERSONAL INFO" + b,
-      "• Full Name: " + data.fullName,
-      "• DOB & Time: " + data.dobTime,
-      "• Height: " + data.height,
-      "• Mother Tongue: " + data.motherTongue,
-      "• Caste & Gotra: " + data.casteGotra,
-      "• Marital Status: " + data.maritalStatus,
-      "• Complexion: " + data.complexion,
-      "",
-      b + "CAREER DETAILS" + b,
-      "• Education: " + data.education,
-      "• Job Title: " + data.jobTitle,
-      "• Company: " + data.companyName,
-      "• Annual Income: " + data.annualIncome,
-      "",
-      b + "FAMILY BACKGROUND" + b,
-      "• Parents Occupation: " + data.parentsOccupation,
-      "• Siblings: " + data.siblingsStatus,
-      "",
-      b + "PARTNER PREFERENCES" + b,
-      "• Age & Height Range: " + data.prefAgeHeight,
-      "• Caste Preferred: " + data.prefCaste,
-      "• Dietary Choice: " + data.dietary,
-      "• Education & Location: " + data.prefEduLocation,
-      "",
-      b + "CONTACT & PHOTOS" + b,
-      "• Address: " + data.currentAddress,
-      "• Contact Person: " + data.contactPerson,
-      "• Photos Attached: " + data.photosAttached
-    ].join("\n");
-  }
-
+  <! 440 to 476 -->
+  
   function triggerDownload(blob, filename) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
