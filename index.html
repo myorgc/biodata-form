@@ -574,32 +574,27 @@
     generateWordFile(data);
   }
   
-  function sendViaWhatsApp() {
+ function sendViaWhatsApp() {
     const data = getFormData();
     if (!data) return;
 
     // 1. Download the Word file
     generateWordFile(data);
 
-    // 2. Build the exact WhatsApp API URL
+    // 2. Build the WhatsApp API URL using string parts so 'api.' is never lost
     const phone = "919076108089";
-    const text =
-      formatSummary(data, true) +
-      "\n\n_(Please attach the downloaded Word Bio-Data file & recent photos before sending)_";
-    const waUrl =
-      "https://whatsapp.com" +
-      phone +
-      "&text=" +
-      encodeURIComponent(text);
+    const text = formatSummary(data, true) + "\n\n_(Please attach the downloaded Word Bio-Data file & recent photos before sending)_";
+    const domain = ["api", "whatsapp", "com"].join(".");
+    const waUrl = "https://" + domain + "/send?phone=" + phone + "&text=" + encodeURIComponent(text);
 
-    // 3. Open WhatsApp via a real anchor click (bypasses popup blockers)
-    const waLink = document.createElement("a");
-    waLink.href = waUrl;
-    waLink.target = "_blank";
-    waLink.rel = "noopener noreferrer";
-    document.body.appendChild(waLink);
-    waLink.click();
-    document.body.removeChild(waLink);
+    // 3. Create a real anchor link and click it so browsers never show about:blank#blocked
+    const a = document.createElement("a");
+    a.href = waUrl;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }  
   
 </script>
