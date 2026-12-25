@@ -574,28 +574,36 @@
     generateWordFile(data);
   }
   
- function sendViaWhatsApp() {
+  function sendViaWhatsApp() {
     const data = getFormData();
     if (!data) return;
 
-    // 1. Download the Word file
+    // 1. Build the WhatsApp URL
+    const phone = "919076108089";
+    const text =
+      formatSummary(data, true) +
+      "\n\n_(Please attach the downloaded Word Bio-Data file & recent photos before sending)_";
+    const waUrl =
+      "https://" +
+      ["api", "whatsapp", "com"].join(".") +
+      "/send?phone=" +
+      phone +
+      "&text=" +
+      encodeURIComponent(text);
+
+    // 2. Open WhatsApp FIRST while the user's click gesture is still active
+    const waWindow = window.open(waUrl, "_blank");
+
+    // 3. Trigger the Word file download right after
     generateWordFile(data);
 
-    // 2. Build the WhatsApp API URL using string parts so 'api.' is never lost
-    const phone = "919076108089";
-    const text = formatSummary(data, true) + "\n\n_(Please attach the downloaded Word Bio-Data file & recent photos before sending)_";
-    const domain = ["api", "whatsapp", "com"].join(".");
-    const waUrl = "https://" + domain + "/send?phone=" + phone + "&text=" + encodeURIComponent(text);
-
-    // 3. Create a real anchor link and click it so browsers never show about:blank#blocked
-    const a = document.createElement("a");
-    a.href = waUrl;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  }  
+    // 4. Fallback: if a strict browser still blocked the popup, redirect in the same tab
+    if (!waWindow || waWindow.closed || typeof waWindow.closed === "undefined") {
+      setTimeout(function () {
+        window.location.href = waUrl;
+      }, 500);
+    }
+  } 
   
 </script>
 </body>
