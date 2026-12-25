@@ -575,16 +575,21 @@
     if (!data) return;
     generateWordFile(data);
   }
-  
-  function sendViaWhatsApp() {
+ function sendViaWhatsApp() {
     const data = getFormData();
     if (!data) return;
 
-    // 1. Build the WhatsApp URL
+    
+// 1. Send only a clean short message (instead of all personal details)
     const phone = "919076108089";
     const text =
-      formatSummary(data, true) +
-      "\n\n_(Please attach the downloaded Word Bio-Data file & recent photos before sending)_";
+      "Hello MarryPanda Team,\n\n" +
+      "Please find attached the Matrimonial Bio-Data Word file (.doc) and recent photos for *" +
+      data.fullName +
+      "*.\n\n" +
+      "Contact: " +
+      data.contactPerson;
+
     const waUrl =
       "https://" +
       ["api", "whatsapp", "com"].join(".") +
@@ -593,13 +598,13 @@
       "&text=" +
       encodeURIComponent(text);
 
-    // 2. Open WhatsApp FIRST while the user's click gesture is still active
+    // 2. Open WhatsApp first
     const waWindow = window.open(waUrl, "_blank");
 
-    // 3. Trigger the Word file download right after
+    // 3. Download the Word file
     generateWordFile(data);
 
-    // 4. Fallback: if a strict browser still blocked the popup, redirect in the same tab
+    // 4. Fallback if popup blocked
     if (!waWindow || waWindow.closed || typeof waWindow.closed === "undefined") {
       setTimeout(function () {
         window.location.href = waUrl;
