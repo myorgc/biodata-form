@@ -533,23 +533,7 @@
           ${row("Best Photos Attached / बेहतरीन तस्वीरें संलग्न", data.photosAttached)}
         </table>
       </body></html>`;
-function sendViaWhatsApp() {
-    const data = getFormData();
-    if (!data) return;
-
-    // 1. Download the Word file
-    generateWordFile(data);
-
-    // 2. Properly formatted WhatsApp API URL (using wa.me with country code 91)
-    const phone = "919076108089";
-    const text = formatSummary(data, true) + "\n\n_(Please attach the downloaded Word Bio-Data file & recent photos before sending)_";
-    const waUrl = "https://wa.me" + phone + "?text=" + encodeURIComponent(text);
-
-    // 3. Open WhatsApp after a short delay so the download starts cleanly
-    setTimeout(() => {
-      window.open(waUrl, "_blank");
-    }, 600);
-  }
+    <!--537 to 553 -->
     const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
     const safeName = data.fullName.replace(/[^a-z0-9]/gi, "_");
     triggerDownload(blob, `${safeName}_Biodata.doc`);
