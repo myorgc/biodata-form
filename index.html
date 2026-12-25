@@ -573,7 +573,34 @@
     if (!data) return;
     generateWordFile(data);
   }
-  <!--  577 -->
+  
+  function sendViaWhatsApp() {
+    const data = getFormData();
+    if (!data) return;
+
+    // 1. Download the Word file
+    generateWordFile(data);
+
+    // 2. Build the exact WhatsApp API URL
+    const phone = "919076108089";
+    const text =
+      formatSummary(data, true) +
+      "\n\n_(Please attach the downloaded Word Bio-Data file & recent photos before sending)_";
+    const waUrl =
+      "https://whatsapp.com" +
+      phone +
+      "&text=" +
+      encodeURIComponent(text);
+
+    // 3. Open WhatsApp via a real anchor click (bypasses popup blockers)
+    const waLink = document.createElement("a");
+    waLink.href = waUrl;
+    waLink.target = "_blank";
+    waLink.rel = "noopener noreferrer";
+    document.body.appendChild(waLink);
+    waLink.click();
+    document.body.removeChild(waLink);
+  }  
   
 </script>
 </body>
