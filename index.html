@@ -590,13 +590,7 @@
       "Contact: " +
       data.contactPerson;
 
-    const waUrl =
-      "https://" +
-      ["api", "whatsapp", "com"].join(".") +
-      "/send?phone=" +
-      phone +
-      "&text=" +
-      encodeURIComponent(text);
+    const waUrl = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(text);
 
     // 2. Open WhatsApp first
     const waWindow = window.open(waUrl, "_blank");
