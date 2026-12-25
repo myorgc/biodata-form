@@ -436,47 +436,45 @@
       photosAttached: getRadio("photosAttached")
     };
   }
-  
-  function formatSummary(data, isWhatsApp) {
-    const line = isWhatsApp ? "\n" : "\n";
-    const gap = isWhatsApp ? "\n\n" : "\n";
 
+  function formatSummary(data, boldHeaders) {
+    const b = boldHeaders ? "*" : "";
     return [
-      "MARRYPANDA.COM - MATRIMONIAL BIO-DATA",
+      b + "MARRYPANDA.COM - MATRIMONIAL BIO-DATA" + b,
       '"Better Matches, Happier Tomorrows"',
       "",
-      "--- PERSONAL INFO ---",
-      "Full Name: " + data.fullName,
-      "DOB & Time: " + data.dobTime,
-      "Height: " + data.height,
-      "Mother Tongue: " + data.motherTongue,
-      "Caste & Gotra: " + data.casteGotra,
-      "Marital Status: " + data.maritalStatus,
-      "Complexion: " + data.complexion,
+      b + "PERSONAL INFO" + b,
+      "• Full Name: " + data.fullName,
+      "• DOB & Time: " + data.dobTime,
+      "• Height: " + data.height,
+      "• Mother Tongue: " + data.motherTongue,
+      "• Caste & Gotra: " + data.casteGotra,
+      "• Marital Status: " + data.maritalStatus,
+      "• Complexion: " + data.complexion,
       "",
-      "--- CAREER DETAILS ---",
-      "Education: " + data.education,
-      "Job Title: " + data.jobTitle,
-      "Company: " + data.companyName,
-      "Annual Income: " + data.annualIncome,
+      b + "CAREER DETAILS" + b,
+      "• Education: " + data.education,
+      "• Job Title: " + data.jobTitle,
+      "• Company: " + data.companyName,
+      "• Annual Income: " + data.annualIncome,
       "",
-      "--- FAMILY BACKGROUND ---",
-      "Parents Occupation: " + data.parentsOccupation,
-      "Siblings: " + data.siblingsStatus,
+      b + "FAMILY BACKGROUND" + b,
+      "• Parents Occupation: " + data.parentsOccupation,
+      "• Siblings: " + data.siblingsStatus,
       "",
-      "--- PARTNER PREFERENCES ---",
-      "Age & Height Range: " + data.prefAgeHeight,
-      "Caste Preferred: " + data.prefCaste,
-      "Dietary Choice: " + data.dietary,
-      "Education & Location: " + data.prefEduLocation,
+      b + "PARTNER PREFERENCES" + b,
+      "• Age & Height Range: " + data.prefAgeHeight,
+      "• Caste Preferred: " + data.prefCaste,
+      "• Dietary Choice: " + data.dietary,
+      "• Education & Location: " + data.prefEduLocation,
       "",
-      "--- CONTACT & PHOTOS ---",
-      "Address: " + data.currentAddress,
-      "Contact Person: " + data.contactPerson,
-      "Photos Attached: " + data.photosAttached
-    ].join(line);
-  }  
-  
+      b + "CONTACT & PHOTOS" + b,
+      "• Address: " + data.currentAddress,
+      "• Contact Person: " + data.contactPerson,
+      "• Photos Attached: " + data.photosAttached
+    ].join("\n");
+  }
+
   function triggerDownload(blob, filename) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -575,30 +573,31 @@
     if (!data) return;
     generateWordFile(data);
   }
- function sendViaWhatsApp() {
+  
+  function sendViaWhatsApp() {
     const data = getFormData();
     if (!data) return;
 
-    
-// 1. Send only a clean short message (instead of all personal details)
+    // 1. Build the WhatsApp URL
     const phone = "919076108089";
     const text =
-      "Hello MarryPanda Team,\n\n" +
-      "Please find attached the Matrimonial Bio-Data Word file (.doc) and recent photos for *" +
-      data.fullName +
-      "*.\n\n" +
-      "Contact: " +
-      data.contactPerson;
+      formatSummary(data, true) +
+      "\n\n_(Please attach the downloaded Word Bio-Data file & recent photos before sending)_";
+    const waUrl =
+      "https://" +
+      ["api", "whatsapp", "com"].join(".") +
+      "/send?phone=" +
+      phone +
+      "&text=" +
+      encodeURIComponent(text);
 
-    const waUrl = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(text);
-
-    // 2. Open WhatsApp first
+    // 2. Open WhatsApp FIRST while the user's click gesture is still active
     const waWindow = window.open(waUrl, "_blank");
 
-    // 3. Download the Word file
+    // 3. Trigger the Word file download right after
     generateWordFile(data);
 
-    // 4. Fallback if popup blocked
+    // 4. Fallback: if a strict browser still blocked the popup, redirect in the same tab
     if (!waWindow || waWindow.closed || typeof waWindow.closed === "undefined") {
       setTimeout(function () {
         window.location.href = waUrl;
