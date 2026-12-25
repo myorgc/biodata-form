@@ -545,20 +545,7 @@
     generateWordFile(data);
   }
 
-  function sendViaWhatsApp() {
-    const data = getFormData();
-    if (!data) return;
-
-    generateWordFile(data);
-
-    const phone = "919076108089";
-    const text = formatSummary(data, true) + "\n\n_(Please attach the downloaded Word Bio-Data file & recent photos before sending)_";
-    const waUrl = `https://whatsapp.com{phone}&text=${encodeURIComponent(text)}`;
-
-    setTimeout(() => {
-      window.location.href = waUrl;
-    }, 800);
-  }
+  
 </script>
 </body>
 </html>
