@@ -625,14 +625,14 @@ async function sendViaWhatsApp123old() {
     const text =
       formatSummary(data, true) +
       "\n\n_(Please attach the downloaded Word Bio-Data file & recent photos before sending)_";
-    const waUrl23 =
+    const waUrl =
       "https://" +
       ["api", "whatsapp", "com"].join(".") +
       "/send?phone=" +
       phone +
       "&text=" +
       encodeURIComponent(text);
-    const waUrl = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(text);
+    const waUrl_old = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(text);
 
     // 2. Open WhatsApp FIRST while the user's click gesture is still active
     const waWindow = window.open(waUrl, "_blank");
