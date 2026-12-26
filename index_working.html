@@ -573,7 +573,7 @@
     if (!data) return;
     generateWordFile(data);
   }
-async function sendViaWhatsApp() {
+async function sendViaWhatsApp123old() {
   const data = getFormData();
   if (!data) return;
 
@@ -605,7 +605,9 @@ async function sendViaWhatsApp() {
   // 2. Fallback for Desktop Chrome/Firefox (downloads file + opens WhatsApp)
   generateWordFile(data);
   const phone = "919076108089";
-  const waUrl =
+  const waUrl = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(text);
+
+  const waUrl_123old =
     "https://whatsapp.com" +
     phone +
     "&text=" +
@@ -614,7 +616,7 @@ async function sendViaWhatsApp() {
 }
 
   
-  function sendViaWhatsApp123old() {
+  function sendViaWhatsApp() {
     const data = getFormData();
     if (!data) return;
 
@@ -623,7 +625,7 @@ async function sendViaWhatsApp() {
     const text =
       formatSummary(data, true) +
       "\n\n_(Please attach the downloaded Word Bio-Data file & recent photos before sending)_";
-    const waUrl =
+    const waUrl23 =
       "https://" +
       ["api", "whatsapp", "com"].join(".") +
       "/send?phone=" +
