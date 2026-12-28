@@ -85,12 +85,6 @@
       border-color: #d6336c;
       outline: none;
     }
-    .char-count {
-      text-align: right;
-      font-size: 12px;
-      color: #666;
-      margin-top: 4px;
-    }
     .radio-group {
       display: flex;
       flex-wrap: wrap;
@@ -184,28 +178,21 @@
   </div>
 
   <div class="info-box">
-  <div class="tagline" style="text-align: left;">
-    <strong>How to Submit:</strong>
-    <ol style="margin-top: 8px; margin-bottom: 0; padding-left: 20px;">
-      <li>Fill out the form and upload your photo.</li>
-      <li>Save the completed form as a Word document (.doc/.docx) or a text file.</li>
-      <li>
-        Send the file you saved in Step 2 via 
-        <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="#25D366" style="vertical-align: middle; margin: 0 2px;" aria-label="WhatsApp">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.48l4.599-1.468A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.77 9.77 0 0 1-4.985-1.365l-.358-.213-3.706 1.183 1.204-3.612-.233-.371A9.775 9.775 0 0 1 2.182 12c0-5.414 4.404-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.414-4.404 9.818-9.818 9.818z"/>
-        </svg> 
-        to <strong>+91 9076 108 089</strong> or via 
-        <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="#D44638" style="vertical-align: middle; margin: 0 2px;" aria-label="Email">
-          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-        </svg> 
-        to <strong>info@marrypanda.com</strong>.<br>
-        (If you send a text file, please attach and send your photo separately.)
-      </li>
-    </ol>
+    <strong>Choose Your Preferred Way to Register / पंजीकरण का पसंदीदा तरीका चुनें:</strong><br>
+    🟢 <strong>WhatsApp / व्हाट्सएप:</strong> Send to / भेजें: 9076108089<br>
+    📧 <strong>Email / ईमेल:</strong>       Send to / भेजें: info@marrypanda.com<br>
+    🌐 <strong>Website / वेबसाइट:</strong>   Register directly at / सीधे पंजीकरण करें: <a href="https://marrypanda.com" target="_blank">https://marrypanda.com</a><br>
+    <em>(Note: Please attach your downloaded Word file &amp; recent photos when sharing via WhatsApp or Email.)</em>
+    
+    <strong>
+    How to Submit:
+    1. Fill out the form and upload your photo.
+    2. Save the completed form as a Word document (.doc/.docx) or a text file.
+    3. Send the file you saved in Step 2 via WhatsApp to 9076108089. 
+       (If you send a text file, please attach and send your photo separately.)
+     </strong> 
   </div>
-</div>
-  
+
   <form id="biodataForm" onsubmit="return false;">
     <!-- PERSONAL INFO -->
     <div class="section-title">PERSONAL INFO / व्यक्तिगत जानकारी</div>
@@ -328,12 +315,6 @@
     </div>
 
     <div class="form-group">
-      <label class="field-label" for="briefIntro">Brief Introduction / संक्षिप्त परिचय</label>
-      <textarea id="briefIntro" rows="4" maxlength="600" placeholder="Write a short introduction about yourself, hobbies, or values (Max 600 characters)"></textarea>
-      <div id="introCharCount" class="char-count">0 / 600 characters</div>
-    </div>
-
-    <div class="form-group">
       <label class="field-label">Best Photos Attached / बेहतरीन तस्वीरें संलग्न हैं</label>
       <div class="radio-group">
         <label><input type="radio" name="photosAttached" value="Yes (हाँ)" /> Yes (हाँ)</label>
@@ -357,43 +338,15 @@
       <button type="button" id="btnWa" class="action-btn btn-wa">🟢 Save Word (.doc) &amp; Share on WhatsApp</button>
     </div>
   </form>
-   
+
   <div class="footer-links">
-    <div class="info-box" style="margin-bottom: 18px;">
-      <strong>Choose Your Preferred Way to Register / पंजीकरण का पसंदीदा तरीका चुनें:</strong><br>
-      🟢 <strong>WhatsApp / व्हाट्सएप:</strong>&nbsp;Send to / भेजें: 9076108089<br>
-      📧 <strong>Email / ईमेल:</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Send to / भेजें: info@marrypanda.com<br>
-      🌐 <strong>Website / वेबसाइट:</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Register directly at / सीधे पंजीकरण करें: <a href="https://marrypanda.com" target="_blank">https://marrypanda.com</a><br>
-      <em>(Note: Please attach your downloaded Word file &amp; recent photos when sharing via WhatsApp or Email.)</em>
-    </div>
-
-  <!--  <strong>CONNECT WITH US / हमसे जुड़ें</strong><br> -->
-   <div style="font-family: sans-serif; line-height: 1.7;">
-  <strong style="display: block; margin-bottom: 8px;">CONNECT WITH US / हमसे जुड़ें</strong>
-
-  <div style="display: flex; align-items: flex-start; margin-bottom: 6px;">
-    <strong style="min-width: 245px; flex-shrink: 0;">YouTube Channel / यूट्यूब चैनल:</strong>
-    <div>
-      <div>• <a href="https://www.youtube.com/watch?v=3Yr1LlQ9Zcw" target="_blank" rel="noopener">MarryPanda.com Promotion</a></div>
-      <div>• <a href="https://www.youtube.com/watch?v=A_-bddyL9bs" target="_blank" rel="noopener">MarryPanda Profile Upload Guide</a></div>
-      <div>• <a href="https://www.youtube.com/watch?v=gz41jWxp-8c" target="_blank" rel="noopener">MarryPanda Ganesh Chaturthi Wishes</a></div>
-    </div>
-  </div>
-
-  <div style="display: flex; align-items: flex-start; margin-bottom: 6px;">
-    <strong style="min-width: 245px; flex-shrink: 0;">Instagram / इंस्टाग्राम:</strong>
-    <div>
-      <a href="https://www.instagram.com/marrypandaofficial?fqnt=MW5kdjZianoxMWoyaQ%3D%3D" target="_blank" rel="noopener">@marrypandaofficial</a>
-    </div>
-  </div>
-
-  <div style="display: flex; align-items: flex-start;">
-    <strong style="min-width: 245px; flex-shrink: 0;">Facebook / फेसबुक:</strong>
-    <div>
-      <a href="https://facebook.com" target="_blank" rel="noopener">MarryPanda Official Page</a>
-    </div>
-  </div>
-</div>
+    <strong>CONNECT WITH US / हमसे जुड़ें</strong><br>
+    <strong>YouTube Channel / यूट्यूब चैनल:</strong>
+    <ul>
+      <li><a href="https://youtube.com" target="_blank">https://youtube.com</a></li>
+    </ul>
+    <strong>Instagram / इंस्टाग्राम:</strong> <a href="https://instagram.com" target="_blank">https://instagram.com</a><br>
+    <strong>Facebook / फेसबुक:</strong> <a href="https://facebook.com" target="_blank">https://facebook.com</a>
   </div>
 </div>
 
@@ -417,14 +370,6 @@
       };
       if (logoImg.complete && logoImg.naturalWidth > 0) convertLogo();
       else logoImg.onload = convertLogo;
-    }
-
-    const briefIntroEl = document.getElementById("briefIntro");
-    const introCharCountEl = document.getElementById("introCharCount");
-    if (briefIntroEl && introCharCountEl) {
-      briefIntroEl.addEventListener("input", function () {
-        introCharCountEl.textContent = briefIntroEl.value.length + " / 600 characters";
-      });
     }
 
     document.getElementById("photoUpload").addEventListener("change", function (event) {
@@ -496,7 +441,6 @@
       prefCaste: getVal("prefCaste"),
       dietary: getRadio("dietary"),
       prefEduLocation: getVal("prefEduLocation"),
-      briefIntro: getVal("briefIntro"),
       photosAttached: getRadio("photosAttached")
     };
   }
@@ -535,7 +479,6 @@
       b + "CONTACT & PHOTOS" + b,
       "• Address: " + data.currentAddress,
       "• Contact Person: " + data.contactPerson,
-      "• Brief Introduction: " + data.briefIntro,
       "• Photos Attached: " + data.photosAttached
     ].join("\n");
   }
@@ -624,7 +567,6 @@
       "<table>" +
       row("Current Address / वर्तमान पता", data.currentAddress) +
       row("Contact Person / संपर्क व्यक्ति", data.contactPerson) +
-      row("Brief Introduction / संक्षिप्त परिचय", data.briefIntro.replace(/\n/g, "<br>")) +
       row("Best Photos Attached / बेहतरीन तस्वीरें संलग्न", data.photosAttached) +
       "</table>" +
       "</body></html>";
@@ -639,7 +581,49 @@
     if (!data) return;
     generateWordFile(data);
   }
+async function sendViaWhatsApp123old() {
+  const data = getFormData();
+  if (!data) return;
 
+  const text =
+    formatSummary(data, true) +
+    "\n\n_(Please attach recent photos if sending separately)_";
+
+  // Generate the Word Blob
+  const docBlob = createWordBlob(data); // Extract blob creation from generateWordFile
+  const safeName = data.fullName.replace(/[^a-z0-9]/gi, "_");
+  const file = new File([docBlob], safeName + "_Biodata.doc", {
+    type: "application/msword",
+  });
+
+  // 1. Try native file sharing (works on mobile browsers & modern Edge/Safari)
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: "Matrimonial Bio-Data",
+        text: text,
+      });
+      return;
+    } catch (err) {
+      console.log("Share cancelled or failed, falling back to download.");
+    }
+  }
+
+  // 2. Fallback for Desktop Chrome/Firefox (downloads file + opens WhatsApp)
+  generateWordFile(data);
+  const phone = "919076108089";
+  const waUrl = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(text);
+
+  const waUrl_123old =
+    "https://whatsapp.com" +
+    phone +
+    "&text=" +
+    encodeURIComponent(text);
+  window.open(waUrl, "_blank");
+}
+
+  
   function sendViaWhatsApp() {
     const data = getFormData();
     if (!data) return;
@@ -656,6 +640,7 @@
       phone +
       "&text=" +
       encodeURIComponent(text);
+    const waUrl_old = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(text);
 
     // 2. Open WhatsApp FIRST while the user's click gesture is still active
     const waWindow = window.open(waUrl, "_blank");
